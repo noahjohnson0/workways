@@ -101,6 +101,11 @@ For repos where several agents each work in their own worktree and open their ow
 - `scripts/merge-when-green.sh` — polls the checks and squash-merges only if every one succeeded, re-read at merge time; refuses on failure and points at the run-event comparison first
 - `.claude/skills/merge-when-green/SKILL.md` — the agent-facing procedure: scope the conflict, re-import after rebase, judge the red check before debugging it
 
+### `cable-trace`
+Find which loose closet cable goes to which wall jack without a tone tracer: put a computer on each end and watch for Ethernet carrier. Link comes up only when both ends have a live PHY, so it needs no DHCP or router.
+- `scripts/linkwatch.sh` — fullscreen LINK / no-link per wired interface with speed and a change log; Linux and macOS (bash 3.2), skips macOS virtual ports
+- `docs/methods/cable-trace.md` — the procedure, proving the adapter first, and the `pkill -f` self-match gotcha when stopping it over ssh
+
 ## Philosophy
 
 Scaffold, don't depend. Half of this is bash + Markdown — that has to live in your repo anyway. The Node/Playwright pieces you'll want to customize. Owning the files makes both natural.
