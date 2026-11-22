@@ -144,6 +144,10 @@ Give scripts and coding agents passwords without leaving them in env vars or `.e
 When an Android device feature looks absent, the framework's verdict is not the kernel's. On a Lenovo tablet, `dumpsys power` reported `mDoubleTapWakeEnabled=false`, the vendor's `/proc/android_touch/` held only `self_test`, and a depth-limited `find` came back empty, all of which said double-tap-to-wake was impossible. It was not: `grep -i gesture /proc/kallsyms` showed the touch driver had full gesture-wake support compiled in and named the exact writable sysfs attribute, which an unrestricted `find /sys` then located eight levels deep. Writing `1` to it made the panel emit `KEY_WAKEUP`, which Android handles natively, so the framework config was never on the path.
 - `docs/methods/android-kernel-features.md`: reading `_store` / `dev_attr_` / `_fops` symbols as node names, verifying with `getevent` rather than by eye, and the gotchas (Magisk `su -c` roots only the first command of a `;` chain, some sysfs reads hard-crash the device, sysfs resets every boot, wireless adb returns on a new random port that `adb mdns services` finds)
 - `scripts/android-probe-feature.sh`: `./android-probe-feature.sh <keyword>` dumps matching kernel symbols, the writable attrs they imply, every matching `/sys` and `/proc` node, and each one's perms and value, with timeouts so a hostile node cannot hang the shell
+### `cable-trace`
+Find which loose closet cable goes to which wall jack without a tone tracer: put a computer on each end and watch for Ethernet carrier. Link comes up only when both ends have a live PHY, so it needs no DHCP or router.
+- `scripts/linkwatch.sh` — fullscreen LINK / no-link per wired interface with speed and a change log; Linux and macOS (bash 3.2), skips macOS virtual ports
+- `docs/methods/cable-trace.md` — the procedure, proving the adapter first, and the `pkill -f` self-match gotcha when stopping it over ssh
 
 ## Philosophy
 
