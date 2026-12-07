@@ -32,5 +32,8 @@
   },
   "author": "Noah Johnson",
   "license": "MIT",
-  "private": true
+  "homepage": "https://github.com/noahjohnson0/workways#readme",
+  "bugs": {
+    "url": "https://github.com/noahjohnson0/workways/issues"
+  }
 }
