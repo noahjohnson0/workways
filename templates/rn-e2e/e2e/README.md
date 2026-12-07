@@ -12,7 +12,7 @@ Four WebdriverIO + Mocha specs covering the auth flows wired to Firebase.
    ```
    npx expo run:ios --configuration Debug
    ```
-   Then locate the resulting `.app` (typically `ios/build/Build/Products/Debug-iphonesimulator/cumbretrial.app`) and set `IOS_APP_PATH` in `.env.test` to its absolute path.
+   Then locate the resulting `.app` (typically `ios/build/Build/Products/Debug-iphonesimulator/<YourApp>.app`) and set `IOS_APP_PATH` in `.env.test` to its absolute path.
 
 ## Setup
 
@@ -47,7 +47,7 @@ Wraps the suite in `with-lock.sh` (sim) → `with-metro.sh` (port) → `run-with
 **Test-dev loop**: with Metro auto-started, editing a JS file hot-reloads it into the test app between runs — no `.app` rebuild needed. To target a different Metro port, you must rebuild the `.app` once with that port baked in:
 
 ```
-.claude/skills/cumbre/scripts/metro-lock/with-metro.sh --from-env RCT_METRO_PORT \
+scripts/metro-lock/with-metro.sh --from-env RCT_METRO_PORT \
   -- npx expo run:ios --device "iPhone 16"
 ```
 
@@ -98,5 +98,5 @@ For the native-build assertion to match a build number, set `E2E_EXPECTED_BUILD=
 ## Known limits
 
 - No Android suite yet — would need `appium-uiautomator2-driver` and an Android build path.
-- The create-user "success" case generates a fresh timestamped Firebase Auth user each run; those accounts accumulate over time. Cleanup is tracked in [#31](https://github.com/Sarahoyos/cumbreTrial/issues/31) but isn't required for the suite to pass.
-- If you see `RCTThirdPartyComponentsProvider` crash on launch, your `ios/` was prebuilt before `react-native-svg` was installed — run `rm -rf ios && npx expo prebuild --platform ios --clean` then rebuild. Context in [#34](https://github.com/Sarahoyos/cumbreTrial/issues/34).
+- The create-user "success" case generates a fresh timestamped Firebase Auth user each run; those accounts accumulate over time. Cleaning them up isn't required for the suite to pass.
+- If you see `RCTThirdPartyComponentsProvider` crash on launch, your `ios/` was prebuilt before `react-native-svg` was installed — run `rm -rf ios && npx expo prebuild --platform ios --clean` then rebuild.

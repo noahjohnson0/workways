@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the Expo Go-mode e2e suite (just the version-footer spec).
 #
-# Mirrors .claude/skills/cumbre/scripts/e2e/run-with-metro.sh but invokes the
+# Mirrors scripts/e2e/run-with-metro.sh but invokes the
 # Expo-Go wdio config so we don't try to drive auth flows in Expo Go. Expects
 # RCT_METRO_PORT (set by metro-lock/with-metro.sh) and IOS_UDID (set by
 # sim-lock/with-lock.sh). Set E2E_METRO_EXTERNAL=1 to skip the metro auto-start.
@@ -22,7 +22,7 @@ trap cleanup EXIT INT TERM
 
 if [[ "${E2E_METRO_EXTERNAL:-}" != "1" ]]; then
   echo "[e2e:expo-go] starting metro on port $PORT"
-  ( npx expo start --port "$PORT" ) > "/tmp/cumbre-e2e-metro-$PORT.log" 2>&1 &
+  ( npx expo start --port "$PORT" ) > "/tmp/rn-e2e-metro-$PORT.log" 2>&1 &
   METRO_PID=$!
 
   echo "[e2e:expo-go] waiting for metro to come up..."
@@ -33,7 +33,7 @@ if [[ "${E2E_METRO_EXTERNAL:-}" != "1" ]]; then
     fi
     if ! kill -0 "$METRO_PID" 2>/dev/null; then
       echo "[e2e:expo-go] metro process died before becoming ready; tail of log:" >&2
-      tail -40 "/tmp/cumbre-e2e-metro-$PORT.log" >&2 || true
+      tail -40 "/tmp/rn-e2e-metro-$PORT.log" >&2 || true
       exit 1
     fi
     sleep 1

@@ -13,7 +13,7 @@ A Debug `.app` baked by `expo run:ios` hard-codes its JS dev URL at build time u
 
 ## Setup
 
-Zero-config. The default pool is `[8081, 8082, 8083, 8084]`. Override by writing `~/.cumbre/metro-pool.json`:
+Zero-config. The default pool is `[8081, 8082, 8083, 8084]`. Override by writing `~/.rn-e2e/metro-pool.json`:
 
 ```json
 { "ports": [8081, 8082, 8083, 8084, 8085] }
@@ -24,7 +24,7 @@ Zero-config. The default pool is `[8081, 8082, 8083, 8084]`. Override by writing
 ## CLI
 
 ```
-node .claude/skills/cumbre/scripts/metro-lock/metro-lock.mjs <cmd>
+node scripts/metro-lock/metro-lock.mjs <cmd>
 ```
 
 - `list` — show all current Metro port holders.
@@ -37,9 +37,9 @@ node .claude/skills/cumbre/scripts/metro-lock/metro-lock.mjs <cmd>
 ## `with-metro.sh` wrapper
 
 ```
-.claude/skills/cumbre/scripts/metro-lock/with-metro.sh <port> -- <cmd...>
-.claude/skills/cumbre/scripts/metro-lock/with-metro.sh --from-env RCT_METRO_PORT -- <cmd...>
-.claude/skills/cumbre/scripts/metro-lock/with-metro.sh --claim-any -- <cmd...>
+scripts/metro-lock/with-metro.sh <port> -- <cmd...>
+scripts/metro-lock/with-metro.sh --from-env RCT_METRO_PORT -- <cmd...>
+scripts/metro-lock/with-metro.sh --claim-any -- <cmd...>
 ```
 
 Acquires before running, releases on EXIT/INT/TERM. Exports `RCT_METRO_PORT` so:
@@ -50,7 +50,7 @@ Acquires before running, releases on EXIT/INT/TERM. Exports `RCT_METRO_PORT` so:
 
 `metro-lock` bakes the right port into the *build*, but Xcode's `DerivedData`
 is shared across worktrees by default. If worktree A built with port 8081,
-its `.o` files sit in `~/Library/Developer/Xcode/DerivedData/cumbretrial-*`
+its `.o` files sit in `~/Library/Developer/Xcode/DerivedData/app-wt-*`
 with `RCT_METRO_PORT=8081` baked in as a preprocessor define. When worktree
 B then builds with `RCT_METRO_PORT=8082`, Xcode reuses those objects (sources
 unchanged), only re-links, and the resulting `.app` still points at 8081 —
@@ -62,7 +62,7 @@ shimming `xcodebuild` on `PATH` to inject the flag with a stable per-worktree
 path (sha1 of the worktree's git toplevel).
 
 ```
-.claude/skills/cumbre/scripts/metro-lock/with-derived-data.sh -- \
+scripts/metro-lock/with-derived-data.sh -- \
   npx expo run:ios --device "iPhone 16 Pro"
 ```
 
@@ -75,9 +75,9 @@ whichever Metro happened to bake the cache last, regardless of what port
 The clean way to launch manual QA in a worktree:
 
 ```
-.claude/skills/cumbre/scripts/sim-lock/with-lock.sh --claim-any -- \
-.claude/skills/cumbre/scripts/metro-lock/with-metro.sh --claim-any -- \
-.claude/skills/cumbre/scripts/metro-lock/with-derived-data.sh -- \
+scripts/sim-lock/with-lock.sh --claim-any -- \
+scripts/metro-lock/with-metro.sh --claim-any -- \
+scripts/metro-lock/with-derived-data.sh -- \
   npx expo run:ios --device "$IOS_DEVICE_NAME"
 ```
 
