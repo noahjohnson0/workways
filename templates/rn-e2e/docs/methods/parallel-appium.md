@@ -87,10 +87,9 @@ foreground.
 
 ## Validation
 
-`docs/proof/PARALLEL-VALIDATION.md` is the original capture from
-cumbreTrial #82 / #87: two worktrees, two sims (iPhone 16 + iPhone 16 Pro),
-two Metros (8082 + 8083), `login-invalid` passing on both concurrently with
-`lsof` proving each app was talking to its own bundler. Keep it as evidence
-that the locking strategy actually composes — the failure modes that remain
+Validated on a real React Native app: two worktrees, two sims (iPhone 16 +
+iPhone 16 Pro), two Metros (8082 + 8083), the same login spec passing on both
+concurrently, with `lsof` showing each app talking to its own bundler. The
+failure modes that remained
 (`create-user`, `login-valid`, `reset-password`) are Firebase-side
 contention, not infrastructure collisions.

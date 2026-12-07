@@ -30,7 +30,7 @@ fi
 
 WORKTREE_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 HASH="$(printf '%s' "$WORKTREE_ROOT" | shasum | cut -c1-12)"
-DD_ROOT="$HOME/Library/Developer/Xcode/DerivedData/cumbretrial-wt-$HASH"
+DD_ROOT="$HOME/Library/Developer/Xcode/DerivedData/app-wt-$HASH"
 mkdir -p "$DD_ROOT"
 
 REAL_XCODEBUILD="$(/usr/bin/which xcodebuild 2>/dev/null || true)"

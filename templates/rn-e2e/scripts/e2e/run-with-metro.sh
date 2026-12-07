@@ -27,7 +27,7 @@ if [[ "${E2E_METRO_EXTERNAL:-}" != "1" ]]; then
   # (No --no-open: it isn't a valid `expo start` flag — Expo CLI exits with
   # "unknown or unexpected option" — and `expo start` is headless by default;
   # it only opens a target when you pass -a/-i/-w or press a key interactively.)
-  ( npx expo start --port "$PORT" ) > "/tmp/cumbre-e2e-metro-$PORT.log" 2>&1 &
+  ( npx expo start --port "$PORT" ) > "/tmp/rn-e2e-metro-$PORT.log" 2>&1 &
   METRO_PID=$!
 
   # Wait for Metro to respond on /status (RN packager returns "packager-status:running").
@@ -39,7 +39,7 @@ if [[ "${E2E_METRO_EXTERNAL:-}" != "1" ]]; then
     fi
     if ! kill -0 "$METRO_PID" 2>/dev/null; then
       echo "[e2e] metro process died before becoming ready; tail of log:" >&2
-      tail -40 "/tmp/cumbre-e2e-metro-$PORT.log" >&2 || true
+      tail -40 "/tmp/rn-e2e-metro-$PORT.log" >&2 || true
       exit 1
     fi
     sleep 1
