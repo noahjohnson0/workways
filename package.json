@@ -1,6 +1,6 @@
 {
   "name": "workways",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agentic workflows, skills, and methods for AI coding agents. Battle-tested Claude Code patterns you scaffold into your own repo with npx.",
   "keywords": [
     "claude-code",
@@ -14,7 +14,7 @@
     "developer-tools"
   ],
   "bin": {
-    "workways": "./bin/workways.mjs"
+    "workways": "bin/workways.mjs"
   },
   "type": "module",
   "files": [
