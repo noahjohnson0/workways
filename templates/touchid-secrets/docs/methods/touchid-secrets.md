@@ -48,6 +48,17 @@ def secret(service: str, account: str, reason: str) -> str:
 
 Each call costs one fingerprint. Batch work so a run asks once: one login, many operations. Pass the CLI's arguments into `reason` (e.g. `"mytool " + " ".join(sys.argv[1:])`) so the user can see what they are approving.
 
+## Asking the user for the secret
+
+Pop a dialog; don't send the user to a terminal. A "run this in a real terminal" step fails in boring ways: the user's shell sits in a directory a worktree cleanup deleted (`getcwd: cannot access parent directories`), or they run the command before the change that adds their item has landed and it exits silently. A hidden-answer dialog started by the agent avoids all of it, and agent shells have no stdin for `read -s` anyway. `scripts/tpkc/store.sh` does this:
+
+- `display dialog ... default answer "" with hidden answer`, with a Cancel button marked `cancel button`, so Cancel exits non-zero and the script stores nothing instead of an empty string.
+- The prompt and title go to `osascript -` as argv (`on run argv`), never spliced into the AppleScript source. With `osascript -e "... \"$LABEL\" ..."` a quote in the label breaks the script or runs AppleScript of its choosing.
+- The AppleScript heredoc sits in a shell function, called as `PW=$(ask_dialog ...)`. Put the heredoc directly inside `$(...)` and macOS `/bin/bash` 3.2 dies at parse time: `syntax error near unexpected token '('` on the `display dialog (item 1 of argv)` line. bash 5 parses it, so it passes on a Homebrew bash and fails for whoever runs `/bin/bash`.
+- The answer goes dialog, then shell variable, then a pipe into `tpkc store`, then `unset`. It never reaches argv, stdout or a file.
+
+Test it without showing a dialog by putting a fake `osascript` first on `PATH` (`cat >/dev/null; echo test-value` for the happy path, `exit 1` for Cancel), storing to a throwaway service, then `tpkc delete` it.
+
 ## Dead ends (why it is built this way)
 
 The "proper" approach is a keychain item whose access control requires biometry (`SecAccessControlCreateWithFlags(.userPresence)` or `.biometryAny`), so the Secure Enclave refuses to decrypt it without a fingerprint. For a command-line binary it doesn't work:

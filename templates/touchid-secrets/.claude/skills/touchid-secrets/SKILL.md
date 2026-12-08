@@ -20,13 +20,13 @@ scripts/tpkc/tpkc get <service> <account> "<who is asking and why>"
 
 ## Store or replace a secret
 
-The user types it; you never see it. Ask them to run:
+The user types it; you never see it. Run this yourself, don't hand the user a command:
 
-```
-! bash scripts/tpkc/store.sh <service> <account>
+```bash
+bash scripts/tpkc/store.sh <service> <account> "<what to paste, e.g. the router admin password>"
 ```
 
-It opens a hidden-input dialog (agent `!` shells have no stdin, so `read -s` silently fails), saves the secret, and verifies with one Touch ID read.
+It pops a hidden-answer dialog on the user's screen, pipes the answer straight into the keychain, and verifies with one Touch ID read. Tell the user a pop-up is coming. Exit 1 means they cancelled or left it empty: nothing was stored, so ask before trying again.
 
 ## If tpkc is missing
 

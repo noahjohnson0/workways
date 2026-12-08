@@ -103,7 +103,7 @@ When the agent can't run a command itself (a permission classifier denied it, it
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
 - `scripts/tpkc/build.sh`: compiles it with `swiftc`
-- `scripts/tpkc/store.sh`: takes the secret through a hidden `osascript` dialog (agent `!` shells have no stdin, so `read -s` dies silently), then verifies with one Touch ID read
+- `scripts/tpkc/store.sh`: the agent runs it and the user pastes the secret into a hidden-answer pop-up (no terminal step; agent shells have no stdin, so `read -s` dies silently); label passed as argv, Cancel stores nothing, bash 3.2-safe; then verifies with one Touch ID read
 - `docs/methods/touchid-secrets.md`: the pattern, calling it from code, the three dead ends with their exact errors, and what it does and does not protect against
 - `.claude/skills/touchid-secrets/SKILL.md`: agent rules: warn before a prompt, one read per run, never print the secret, take a denial as no
 
