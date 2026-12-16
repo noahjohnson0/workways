@@ -111,6 +111,13 @@ Benchmarking local models across runtimes (llama.cpp, MLX) and against older run
 - `scripts/machine_state.py`: samples load, memory, swap, GPU %, disk, thermal and top processes during a run and summarises the foreign load a result has to be read with
 - `scripts/llm-ready.sh`: waits for a real one-token chat to succeed, then prints whether the server reports timings and whether the model reasoned
 
+### `worktree-hygiene`
+Coding agents make a worktree and branch per idea and never remove them (one repo reached 998 worktrees and 954 local-only branches), and nothing marks which are experiments, so cleanup can't tell a dead end from the only copy of real work. The convention marks them at creation: a detached worktree or an `exp/<agent>/<name>` branch, under a gitignored `.scratch/`, with the result written to a committed `docs/experiments.md` before removal. Real work is a normal branch that gets pushed.
+- `docs/methods/worktree-hygiene.md`: the convention, the gc's checks, migrating a repo that predates it, and gotchas (`git status` resets the idle clock unless `GIT_OPTIONAL_LOCKS=0`, a rebase in progress is detached too, ignored files go with the worktree)
+- `scripts/wt-gc.sh`: dry run by default; removes detached or `exp/*` worktrees that are idle for `--hours`, clean, unlocked and have no process cwd inside, after tagging (`exp-archive/*`) or bundling any commit no surviving ref reaches; then archives and deletes idle `exp/*` branches. Bash 3.2-safe
+- `docs/methods/worktree-hygiene-agents.md`: the short block to paste into `AGENTS.md`
+- `docs/experiments.md`: the results file, with the entry format
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
