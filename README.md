@@ -99,6 +99,11 @@ For repos where several agents each work in their own worktree and open their ow
 When the agent can't run a command itself (a permission classifier denied it, it needs `sudo`) and asks the user to run it with `! <command>`, a long one-liner breaks: the terminal wraps the paste, so a `cd` path splits mid-word and an `&&` lands at the start of a line (`parse error near '&&'`). Write a short script instead and ask for `! bash ~/<task>.sh`.
 - `docs/methods/handoff-commands.md`: the rule (`set -euo pipefail`, a comment saying what it does, a verification step at the end, nothing typed past about 60 characters) with a before/after example
 
+### `llm-bench`
+Benchmarking local models across runtimes (llama.cpp, MLX) and against older runs goes wrong in quiet ways: a context size copied from an older model's run cuts a long-context model off mid-session, a server that sends no timings leaves rows with no speed, and a new runtime can run the same weights with thinking switched off.
+- `docs/methods/llm-bench.md`: context from the model under test, speed measured on the client on every row, what to check in a new runtime's first rows (mlx-vlm: readiness, the `model` field, `--enable-thinking`), colima's home-only mounts, replacing a running driver script with `mv`
+- `scripts/llm-ready.sh`: waits for a real one-token chat to succeed, then prints whether the server reports timings and whether the model reasoned
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
