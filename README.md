@@ -10,7 +10,7 @@
 </tr>
 </table>
 
-**Agentic workflows, skills, and methods for AI coding agents.** Battle-tested patterns pulled out of real Claude Code projects and packaged so you can drop them into your own. Most clusters ship a ready-to-use `.claude/` skill or a `CLAUDE.md`-linkable method, so your agent picks up the capability the moment it lands: drive a real logged-in browser, run parallel e2e suites, attach screenshots to PRs, see UI options side by side.
+**Agentic workflows, skills, and methods for AI coding agents.** Battle-tested patterns pulled out of real Claude Code projects and packaged so you can drop them into your own. Most clusters ship a ready-to-use `.claude/` skill or an `AGENTS.md`-linkable method, so your agent picks up the capability the moment it lands: drive a real logged-in browser, run parallel e2e suites, attach screenshots to PRs, see UI options side by side.
 
 Distributed as a scaffolder, not a runtime dependency: `npx workways add <cluster>` copies the files into your repo so you own and edit them, instead of depending on `workways` at runtime.
 
@@ -31,7 +31,13 @@ Flags: `--dest <dir>`, `--force`, `--dry-run`.
 ## Clusters
 
 ### `method`
-Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `CLAUDE.md` / `CONTRIBUTING.md`.
+Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `AGENTS.md` / `CONTRIBUTING.md`.
+
+### `agents-md`
+One instructions file for every coding agent. `AGENTS.md` holds the rules, layout, commands and gotchas; `CLAUDE.md` is a two-line stub that imports it with `@AGENTS.md`, so Claude Code and the agents that read `AGENTS.md` see the same text.
+- `AGENTS.md` — section skeleton (rules, layout, commands, gotchas)
+- `CLAUDE.md` — the stub
+- `docs/methods/agents-md.md` — why, how to migrate a repo that has both, and how to fix branches that conflict on the move
 
 ### `pr-screenshots`
 End-to-end pipeline for embedding screenshots/videos in **private-repo** PR descriptions:

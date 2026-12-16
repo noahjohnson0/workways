@@ -3,7 +3,7 @@
 Hard-won lessons from shipping a 4-player co-op game on Godot 4.6 with a public
 headless dedicated server (ENet + a Docker box). Each item below is something
 that cost real debugging time, not generic engine advice. Link this from your
-`CLAUDE.md` so your agent reads it before touching netcode, the export, or the
+`AGENTS.md` so your agent reads it before touching netcode, the export, or the
 headless server.
 
 ## Netcode
