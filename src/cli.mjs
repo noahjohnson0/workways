@@ -16,6 +16,7 @@ export const CLUSTERS = {
   godot: 'Headless Godot 4.x verification: capture the viewport to a PNG from a no-window boot, plus a co-op + dedicated-server gotchas method.',
   'prose-voice': 'Kill the AI-voice tells in writing: a banned-constructions checklist plus a dependency-free scanner you can wire into pre-commit.',
   'android-kernel-features': 'Find Android device features the framework reports as unsupported: /proc/kallsyms names the hidden sysfs controls inside the driver, then verify at the input layer.',
+  'cable-trace': 'Trace unlabeled in-wall Ethernet runs with two computers: a big live LINK/no-link display (Linux + macOS) and the procedure.',
   'moving-main': 'Land PRs when several agents merge into the same base at once: push-vs-pull_request CI divergence, stale worktree asset caches, flake triage, and a merge gate that re-checks at merge time.',
   'handoff-commands': 'When the user has to run a command for the agent, hand them a short script file, not a long one-liner that terminal wrapping breaks.',
   'llm-bench': 'Benchmark local LLM servers without lying to yourself: context from the model, speed measured on the client, machine state sampled during every run, first-row checks for a new runtime (mlx-vlm gotchas), colima mounts.',

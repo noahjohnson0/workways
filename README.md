@@ -68,8 +68,10 @@ Claude skill with **lazy-loaded per-site subskills**:
 - `.claude/skills/browser-attach/sites/ebay.md` — Akamai `/sch` "Access Denied"
   and the search-from-homepage workaround; result selectors; query params
 - `.claude/skills/browser-attach/sites/facebook.md` — Marketplace login,
-  location-scoped URLs, "Partner listing" ≠ local, scroll-to-load, obfuscated-
-  class scraping
+  location-scoped URLs, the `radius` param being in **kilometres**, when to drop
+  lat/long entirely, why brand-name queries lose to generic ones, "Partner
+  listing" ≠ local, scroll-to-load, obfuscated-class scraping, and the
+  Claude-in-Chrome extension's truncation / batch-timeout / blocked-result limits
 - `.claude/skills/browser-attach/sites/_new-site.md` — stub for the next site
 - `docs/methods/browser-attach.md` — the method, including what it does/doesn't
   defeat (beats the flag; not Akamai/Cloudflare/Turnstile or Google sign-in)
@@ -82,6 +84,9 @@ Claude skill with **lazy-loaded per-site subskills**:
   mismatch, stale version-pinned host wrapper, MDM native-messaging blocklist),
   and the two red herrings: `DevToolsActivePort`, and `claude mcp list` showing
   green for browser MCPs that are not actually driving anything
+- `docs/methods/scrape-fanout.md` — scaling a scrape past one agent: N scanners
+  on disjoint query slices, each appending JSONL to its own file, a local page
+  polling `data.json` so rows appear live instead of arriving as a final report
 
 ### `zsh-keybindings`
 Fix Option+Left / Option+Right in zsh so they jump word-by-word (matching Claude Code, browsers, and every native macOS text field). Without this you get garbage like `;3C;3D` in your prompt.
@@ -139,6 +144,10 @@ Give scripts and coding agents passwords without leaving them in env vars or `.e
 When an Android device feature looks absent, the framework's verdict is not the kernel's. On a Lenovo tablet, `dumpsys power` reported `mDoubleTapWakeEnabled=false`, the vendor's `/proc/android_touch/` held only `self_test`, and a depth-limited `find` came back empty, all of which said double-tap-to-wake was impossible. It was not: `grep -i gesture /proc/kallsyms` showed the touch driver had full gesture-wake support compiled in and named the exact writable sysfs attribute, which an unrestricted `find /sys` then located eight levels deep. Writing `1` to it made the panel emit `KEY_WAKEUP`, which Android handles natively, so the framework config was never on the path.
 - `docs/methods/android-kernel-features.md`: reading `_store` / `dev_attr_` / `_fops` symbols as node names, verifying with `getevent` rather than by eye, and the gotchas (Magisk `su -c` roots only the first command of a `;` chain, some sysfs reads hard-crash the device, sysfs resets every boot, wireless adb returns on a new random port that `adb mdns services` finds)
 - `scripts/android-probe-feature.sh`: `./android-probe-feature.sh <keyword>` dumps matching kernel symbols, the writable attrs they imply, every matching `/sys` and `/proc` node, and each one's perms and value, with timeouts so a hostile node cannot hang the shell
+### `cable-trace`
+Find which loose closet cable goes to which wall jack without a tone tracer: put a computer on each end and watch for Ethernet carrier. Link comes up only when both ends have a live PHY, so it needs no DHCP or router.
+- `scripts/linkwatch.sh` — fullscreen LINK / no-link per wired interface with speed and a change log; Linux and macOS (bash 3.2), skips macOS virtual ports
+- `docs/methods/cable-trace.md` — the procedure, proving the adapter first, and the `pkill -f` self-match gotcha when stopping it over ssh
 
 ## Philosophy
 
