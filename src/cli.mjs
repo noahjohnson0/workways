@@ -20,6 +20,7 @@ export const CLUSTERS = {
   'moving-main': 'Land PRs when several agents merge into the same base at once: push-vs-pull_request CI divergence, stale worktree asset caches, flake triage, and a merge gate that re-checks at merge time.',
   'handoff-commands': 'When the user has to run a command for the agent, hand them a short script file, not a long one-liner that terminal wrapping breaks.',
   'llm-bench': 'Benchmark local LLM servers without lying to yourself: context from the model, speed measured on the client, machine state sampled during every run, a preflight that catches cache/thinking/context defaults, first-row checks for a new runtime (mlx-vlm gotchas), colima mounts.',
+  'dark-default': 'Rendered output starts dark: HTML previews, reports and charts (SVG that follows prefers-color-scheme, dark first). Never a white background by default.',
   'agents-md': 'One instructions file: everything in AGENTS.md, CLAUDE.md a two-line @AGENTS.md stub. Template, migration steps, branch-conflict fix.',
   'waiter-loops': 'Wait on agent jobs without leaving shell loops behind: deadlines, pid files over pgrep -f (which can match the waiter itself), and a sweep that finds and kills orphaned waiters across ssh hosts.',
   'worktree-hygiene': 'Mark agent experiments as throwaway (detached or exp/<agent>/* worktrees under .scratch/, results in docs/experiments.md) and a dry-run-first gc that archives unpushed commits, then removes idle, clean, unbusy ones.',

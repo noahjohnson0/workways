@@ -16,6 +16,7 @@ Clusters:
   rn-e2e            sim-lock + metro-lock + wdio harness for parallel RN e2e
   moving-main       Merge safely onto a base other agents are moving under you
   handoff-commands  Hand the user a script file, not a wrapped one-liner
+  dark-default      Previews, reports and charts start dark; light only on request
   agents-md         AGENTS.md holds the rules; CLAUDE.md is an @AGENTS.md stub
   llm-bench         Local LLM benchmarks: native context, client-side speed, runtime checks
   touchid-secrets   Keychain secrets for scripts/agents, Touch ID on every read

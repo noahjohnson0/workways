@@ -33,6 +33,12 @@ Flags: `--dest <dir>`, `--force`, `--dry-run`.
 ### `method`
 Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `AGENTS.md` / `CONTRIBUTING.md`.
 
+### `dark-default`
+
+Anything rendered for a person (HTML previews, reports, dashboards, charts) starts dark. Light is what the viewer asks for, never the default.
+
+- `docs/methods/dark-default.md` — CSS for pages, a theme-aware SVG chart pattern that GitHub renders in both modes, raster rule
+
 ### `agents-md`
 One instructions file for every coding agent. `AGENTS.md` holds the rules, layout, commands and gotchas; `CLAUDE.md` is a two-line stub that imports it with `@AGENTS.md`, so Claude Code and the agents that read `AGENTS.md` see the same text.
 - `AGENTS.md` — section skeleton (rules, layout, commands, gotchas)
