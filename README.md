@@ -31,7 +31,13 @@ Flags: `--dest <dir>`, `--force`, `--dry-run`.
 ## Clusters
 
 ### `method`
-Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `CLAUDE.md` / `CONTRIBUTING.md`.
+Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `AGENTS.md` / `CONTRIBUTING.md`.
+
+### `agents-md`
+One instructions file for every coding agent. `AGENTS.md` holds the rules, layout, commands and gotchas; `CLAUDE.md` is a two-line stub that imports it with `@AGENTS.md`, so Claude Code and the agents that read `AGENTS.md` see the same text.
+- `AGENTS.md` — section skeleton (rules, layout, commands, gotchas)
+- `CLAUDE.md` — the stub
+- `docs/methods/agents-md.md` — why, how to migrate a repo that has both, and how to fix branches that conflict on the move
 
 ### `pr-screenshots`
 End-to-end pipeline for embedding screenshots/videos in **private-repo** PR descriptions:
