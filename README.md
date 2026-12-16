@@ -136,6 +136,12 @@ Coding agents make a worktree and branch per idea and never remove them (one rep
 - `docs/methods/worktree-hygiene-agents.md`: the short block to paste into `AGENTS.md`
 - `docs/experiments.md`: the results file, with the entry format
 
+### `waiter-loops`
+Agents wait on long jobs with `until <check>; do sleep N; done`, often over ssh on another machine, and the loop outlives the agent. Some can never end on their own: a `pgrep -f "<pattern>"` check matches the waiter's own command line (always on Linux; on macOS when two loops share the pattern), or the file it waits on is never written. The method gives every wait a deadline and a pid to watch; the sweep finds the ones already left behind.
+- `docs/methods/waiter-loops.md`: why waiters get orphaned, the rules (deadline, pid file or `[b]racketed` pattern, fail fast when the job is gone, prefer the harness's background tools), and the sweep's flags
+- `scripts/waiter-sweep.sh`: lists `sh/bash/zsh -c` wait loops older than `--min` minutes on local or ssh hosts, flags `SELF` (pgrep pattern matches a waiter), `STALE` (files it names missing or idle) and `no-deadline`; dry run unless `--kill`, which only SIGTERMs `SELF` or `STALE` loops; skips `while true` supervisors
+- `docs/methods/waiter-loops-agents.md`: the short block to paste into `AGENTS.md`
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial

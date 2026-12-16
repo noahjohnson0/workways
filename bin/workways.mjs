@@ -19,6 +19,7 @@ Clusters:
   agents-md         AGENTS.md holds the rules; CLAUDE.md is an @AGENTS.md stub
   llm-bench         Local LLM benchmarks: native context, client-side speed, runtime checks
   touchid-secrets   Keychain secrets for scripts/agents, Touch ID on every read
+  waiter-loops     Wait loops with deadlines + a sweep for orphaned waiters on ssh hosts
   worktree-hygiene  Throwaway experiment worktrees + a gc that archives, then removes
   android-kernel-features  Dig a "missing" Android feature out of the kernel via kallsyms
   browser-attach    Drive your real browser: OpenCode Browse, or fallbacks
