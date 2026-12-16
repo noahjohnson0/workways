@@ -15,7 +15,7 @@ driving the site — concrete selectors and quirks, not generic advice.
 
 ## Workaround
 - The exact sequence that works (e.g. warm referrer, type-and-submit, specific
-  navigation order). Include the `evaluate_script` snippet.
+  navigation order). Include the scrape snippet (`browse eval --expression` by default).
 
 ## Scraping
 - Stable selectors / parsing strategy. Note if classes are obfuscated (parse by

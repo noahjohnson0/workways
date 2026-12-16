@@ -56,12 +56,15 @@ Full parallel-Appium-on-iOS toolkit for React Native / Expo apps — run multipl
 - `docs/methods/parallel-appium.md` — composition diagram, the Metro-port-baked-into-`.app` gotcha (and the `buildReactNativeFromSource: true` workaround), and conventions for reserving a sim for manual QA
 
 ### `browser-attach`
-Drive the user's **real, logged-in Chrome** over CDP instead of letting an
-automation MCP spawn its own flagged browser. The automation fingerprint
-(`navigator.webdriver` + the "controlled by automated test software" banner)
-comes from the `--enable-automation` launch switch, not the CDP connection — so
-attaching to a human-launched Chrome looks like an ordinary browser. Ships a
-Claude skill with **lazy-loaded per-site subskills**:
+Drive the user's **real, logged-in browser** instead of letting an automation MCP
+spawn its own flagged one. The default route is [OpenCode Browse](https://opencode.ai/product/browse):
+a Chrome extension plus a `browse` CLI/MCP that any agent can use on your actual
+browser, with your logins and no launch flags. The Claude-in-Chrome extension and
+CDP attach to a second Chrome are documented as fallbacks. Ships a Claude skill
+with **lazy-loaded per-site subskills**:
+- `docs/methods/opencode-browse.md` — the default route: setup, the tab-id CLI
+  pattern (`navigate`, `snapshot`, `eval`, `handoff`), `execute` scripts, named tabs
+  for parallel scanners, the routing table against the two fallbacks, and gotchas
 - `.claude/skills/browser-attach/SKILL.md` — the attach setup (debug port +
   non-default profile for Chrome 136+, `--browserUrl` MCP arg, restart) and the
   scrape-with-`evaluate_script` working pattern

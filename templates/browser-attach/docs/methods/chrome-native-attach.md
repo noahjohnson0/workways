@@ -1,5 +1,9 @@
 # Method: drive your actual daily-driver Chrome via the Claude extension
 
+Fallback route. Prefer [`opencode-browse.md`](./opencode-browse.md), which reaches the
+same real browser from any agent and returns script results up to 100k characters
+instead of about 1100. Use this one when Browse is not installed.
+
 Companion to [`browser-attach.md`](./browser-attach.md). Same goal, different
 mechanism, different tradeoffs. **Read the routing table below before picking
 one.**
