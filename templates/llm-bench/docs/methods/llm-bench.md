@@ -44,7 +44,20 @@ the results said so), other agents' jobs started on a host you reserved, swap gr
 fleet already scrapes node_exporter into Prometheus or VictoriaMetrics, past windows can be recovered from there,
 but only for what it scrapes; GPU % usually needs a textfile collector fed from ioreg.
 
-## 4. Preflight the server; set every default you care about
+## 4. Name the machine completely
+
+"M4 Pro" is not a machine. The same chip name ships with different CPU and GPU core counts, memory sizes and
+memory bandwidth, and every one of them moves tok/s. Every result, table and README sentence that quotes a
+number names: model and identifier (`MacBook Pro, Mac16,7`), chip with CPU and GPU core counts (`M4 Pro, 14-core
+CPU, 20-core GPU`), memory size and rated bandwidth (`48 GB, 273 GB/s`), OS version, and the GPU memory limit if
+you changed it (`iogpu.wired_limit_mb`). Read them from the machine, never from memory:
+
+    system_profiler SPHardwareDataType SPDisplaysDataType | grep -E 'Model Identifier|Chip|Total Number of Cores|Memory:'
+    sw_vers -productVersion; sysctl iogpu.wired_limit_mb
+
+`machine_state.py sample` writes these into the first line of every state file.
+
+## 5. Preflight the server; set every default you care about
 
 Runtimes disagree on defaults that decide whether a run means anything. mlx-vlm ships prefix caching off
 (`APC_ENABLED=0`) and thinking off (no `--enable-thinking`); llama.cpp has both on. A 1M-context agent run on
@@ -61,7 +74,7 @@ server's context (llama-server `/props`) is what you asked for. Then write each 
 thinking, context, KV type, batch sizes) explicitly into the launch command with a comment, and diff two runtimes'
 settings before you diff their numbers.
 
-## 5. Check the first rows of a new runtime before the long run continues
+## 6. Check the first rows of a new runtime before the long run continues
 
 A new server or runtime can serve something different from what you think. Look at the first result row and the
 first few transcript entries before letting a multi-hour run go on:
@@ -80,14 +93,14 @@ Gotchas seen with mlx-vlm's OpenAI server (`python -m mlx_vlm.server`, main, Dec
   template. llama-server sends nothing, so the template default (thinking on) applies. Same weights, different
   behaviour, and the first run looked fine except that 0 of 22 replies had reasoning.
 
-## 6. Docker under colima sees only $HOME
+## 7. Docker under colima sees only $HOME
 
 colima mounts the home directory into its VM by default. A harness that runs its jobs in Docker and lives on an
 external volume (`/Volumes/...`) starts containers that see an empty mount (`can't open file '/app/worker.py'`).
 Keep the harness copy under `~` (weights can stay on the external volume; only the files Docker mounts matter), or
 add the volume to colima's mounts.
 
-## 7. Replacing a script while it runs
+## 8. Replacing a script while it runs
 
 bash reads a script as it executes. Copying a new version over a running driver (`scp`, `cp`) rewrites the same
 inode and the running instance can execute garbage. Write the new file next to it and `mv` it into place: the
