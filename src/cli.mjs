@@ -18,6 +18,7 @@ export const CLUSTERS = {
   'android-kernel-features': 'Find Android device features the framework reports as unsupported: /proc/kallsyms names the hidden sysfs controls inside the driver, then verify at the input layer.',
   'moving-main': 'Land PRs when several agents merge into the same base at once: push-vs-pull_request CI divergence, stale worktree asset caches, flake triage, and a merge gate that re-checks at merge time.',
   'handoff-commands': 'When the user has to run a command for the agent, hand them a short script file, not a long one-liner that terminal wrapping breaks.',
+  'llm-bench': 'Benchmark local LLM servers without lying to yourself: context from the model, speed measured on the client, first-row checks for a new runtime (mlx-vlm gotchas), colima mounts.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
 };
 
