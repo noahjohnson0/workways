@@ -26,7 +26,25 @@ made a model-vs-model speed comparison impossible weeks later.
 - Count requests that came back without server timings and print a loud flag on the row when there are any.
 - A run whose rows lack speed is incomplete: fix the harness before the next run.
 
-## 3. Check the first rows of a new runtime before the long run continues
+## 3. Always know what else the machine was doing
+
+A tok/s number means little without the machine's state while it was measured. Sample the machine for the whole run
+and keep it next to the results (`scripts/machine_state.py`, stdlib Python, no sudo):
+
+    python3 scripts/machine_state.py sample out/state.jsonl --interval 5 --until-pid $$ --label my-run &
+    ...run the benchmark...
+    python3 scripts/machine_state.py summary out/state.jsonl --ignore 'llama-server|my_harness' > out/state_summary.json
+
+Each sample: load average, memory pressure free %, swap, wired and compressed GB, GPU device/renderer % and GPU memory
+(ioreg), thermal and performance warnings (pmset), disk MB/s (iostat), top processes. The summary flags every process
+that isn't yours and used 20% CPU or more. Check the host before starting too: who holds it, who holds the GPU lock.
+
+What it catches: your own side jobs (a 313 GB file move at ~300 MB/s ran during two benchmark sessions and nothing in
+the results said so), other agents' jobs started on a host you reserved, swap growth, thermal throttling. If your
+fleet already scrapes node_exporter into Prometheus or VictoriaMetrics, past windows can be recovered from there,
+but only for what it scrapes; GPU % usually needs a textfile collector fed from ioreg.
+
+## 4. Check the first rows of a new runtime before the long run continues
 
 A new server or runtime can serve something different from what you think. Look at the first result row and the
 first few transcript entries before letting a multi-hour run go on:
@@ -45,14 +63,14 @@ Gotchas seen with mlx-vlm's OpenAI server (`python -m mlx_vlm.server`, main, Dec
   template. llama-server sends nothing, so the template default (thinking on) applies. Same weights, different
   behaviour, and the first run looked fine except that 0 of 22 replies had reasoning.
 
-## 4. Docker under colima sees only $HOME
+## 5. Docker under colima sees only $HOME
 
 colima mounts the home directory into its VM by default. A harness that runs its jobs in Docker and lives on an
 external volume (`/Volumes/...`) starts containers that see an empty mount (`can't open file '/app/worker.py'`).
 Keep the harness copy under `~` (weights can stay on the external volume; only the files Docker mounts matter), or
 add the volume to colima's mounts.
 
-## 5. Replacing a script while it runs
+## 6. Replacing a script while it runs
 
 bash reads a script as it executes. Copying a new version over a running driver (`scp`, `cp`) rewrites the same
 inode and the running instance can execute garbage. Write the new file next to it and `mv` it into place: the
