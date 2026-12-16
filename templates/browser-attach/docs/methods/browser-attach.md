@@ -1,5 +1,9 @@
 # Method: attach to your real Chrome instead of spawning an automated one
 
+> **Use OpenCode Browse first** ([`opencode-browse.md`](./opencode-browse.md)): it
+> drives your real browser with your logins from any agent, and has the full routing
+> table. This doc is a fallback.
+>
 > **Two routes exist. Pick deliberately.** This doc covers the CDP route, which
 > drives a *second* Chrome on a dedicated profile. That profile starts logged
 > out, so it does not give you your existing sessions. If you need your actual

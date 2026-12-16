@@ -1,12 +1,13 @@
 ---
 name: browser-attach
 description: >-
-  Drive the user's REAL logged-in Chrome over CDP without the automation
-  fingerprint that gets you CAPTCHA'd or blocked. Use when a task needs a
-  logged-in browser session (Facebook Marketplace, eBay search, any site that
-  blocks headless/automated browsers) instead of server-side fetch. Reads a
-  per-site subskill under sites/ on demand. NOT for tasks where a plain
-  WebFetch/WebSearch suffices — those have zero fingerprint, prefer them.
+  Drive the user's REAL logged-in browser. Default route is OpenCode Browse (the
+  `browse` CLI/MCP and its Chrome extension); fallbacks are the Claude-in-Chrome
+  extension and CDP attach to a second Chrome. Use when a task needs a logged-in
+  session (Facebook Marketplace, eBay search, any site that blocks headless or
+  automated browsers) instead of server-side fetch. Reads a per-site subskill
+  under sites/ on demand. NOT for tasks where a plain WebFetch/WebSearch
+  suffices; those have zero fingerprint, prefer them.
 ---
 
 # browser-attach
@@ -24,7 +25,26 @@ looks like an ordinary browser: `webdriver` is `false`, no banner, real cookies.
 - **Just need public data / prices / text** → use WebFetch/WebSearch. No browser,
   no fingerprint, nothing to detect. Don't reach for the browser by default.
 
-## First: is CDP even the right route?
+## Default: OpenCode Browse
+
+If `browse status` shows `Extension: connected`, use it and skip the rest of this
+file except the per-site section. It drives the user's real browser with their
+logins and no launch flags, from any agent or a shell:
+
+```bash
+browse navigate https://example.com             # prints JSON with "tab": <id>
+browse snapshot --tab <id>                      # refs like [ref=e12] for click/fill
+browse eval --tab <id> --expression '...'       # scrape: return JSON, max 100k chars
+browse handoff --tab <id> --message "Sign in, then click Continue."
+browse tabs close --tab <id>                    # close the tabs you opened
+```
+
+Setup, `execute` scripts, named tabs for parallel scanners, and gotchas:
+`docs/methods/opencode-browse.md`. If `browse` is missing, ask the user whether to
+install it (`curl -fsSL https://opencode.ai/browse/install | bash`) before falling
+back to the routes below.
+
+## Fallback: is CDP even the right route?
 
 This skill's route drives a **second** Chrome on a dedicated profile, which
 starts **logged out**. You sign into the sites you need once, inside that

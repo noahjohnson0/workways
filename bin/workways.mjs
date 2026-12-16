@@ -21,7 +21,7 @@ Clusters:
   touchid-secrets   Keychain secrets for scripts/agents, Touch ID on every read
   worktree-hygiene  Throwaway experiment worktrees + a gc that archives, then removes
   android-kernel-features  Dig a "missing" Android feature out of the kernel via kallsyms
-  browser-attach    Drive your real Chrome: CDP attach, or the Claude extension
+  browser-attach    Drive your real browser: OpenCode Browse, or fallbacks
 
 Run "workways list" for the full, live set.
 
