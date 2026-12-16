@@ -44,7 +44,24 @@ the results said so), other agents' jobs started on a host you reserved, swap gr
 fleet already scrapes node_exporter into Prometheus or VictoriaMetrics, past windows can be recovered from there,
 but only for what it scrapes; GPU % usually needs a textfile collector fed from ioreg.
 
-## 4. Check the first rows of a new runtime before the long run continues
+## 4. Preflight the server; set every default you care about
+
+Runtimes disagree on defaults that decide whether a run means anything. mlx-vlm ships prefix caching off
+(`APC_ENABLED=0`) and thinking off (no `--enable-thinking`); llama.cpp has both on. A 1M-context agent run on
+mlx-vlm re-prefilled 230K tokens on every request: 157 requests, 0 cached tokens, 2.6 h of a 3.9 h run, compared
+against a llama.cpp run that cached. Nobody looked at the server log until hour four.
+
+Run `scripts/llm_preflight.py` after the server is ready and before the run, and stop on failure:
+
+    python3 scripts/llm_preflight.py --port 8104 --model NAME --thinking --ctx 1048576 --out out/preflight.json || exit 1
+
+It sends two real chats, the second extending the first, and checks: speed is reported, the model reasons, the
+second request hits the prefix cache (`timings.cache_n` or `usage.prompt_tokens_details.cached_tokens`), and the
+server's context (llama-server `/props`) is what you asked for. Then write each setting you depend on (cache,
+thinking, context, KV type, batch sizes) explicitly into the launch command with a comment, and diff two runtimes'
+settings before you diff their numbers.
+
+## 5. Check the first rows of a new runtime before the long run continues
 
 A new server or runtime can serve something different from what you think. Look at the first result row and the
 first few transcript entries before letting a multi-hour run go on:
@@ -63,14 +80,14 @@ Gotchas seen with mlx-vlm's OpenAI server (`python -m mlx_vlm.server`, main, Dec
   template. llama-server sends nothing, so the template default (thinking on) applies. Same weights, different
   behaviour, and the first run looked fine except that 0 of 22 replies had reasoning.
 
-## 5. Docker under colima sees only $HOME
+## 6. Docker under colima sees only $HOME
 
 colima mounts the home directory into its VM by default. A harness that runs its jobs in Docker and lives on an
 external volume (`/Volumes/...`) starts containers that see an empty mount (`can't open file '/app/worker.py'`).
 Keep the harness copy under `~` (weights can stay on the external volume; only the files Docker mounts matter), or
 add the volume to colima's mounts.
 
-## 6. Replacing a script while it runs
+## 7. Replacing a script while it runs
 
 bash reads a script as it executes. Copying a new version over a running driver (`scp`, `cp`) rewrites the same
 inode and the running instance can execute garbage. Write the new file next to it and `mv` it into place: the

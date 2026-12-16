@@ -19,7 +19,7 @@ export const CLUSTERS = {
   'cable-trace': 'Trace unlabeled in-wall Ethernet runs with two computers: a big live LINK/no-link display (Linux + macOS) and the procedure.',
   'moving-main': 'Land PRs when several agents merge into the same base at once: push-vs-pull_request CI divergence, stale worktree asset caches, flake triage, and a merge gate that re-checks at merge time.',
   'handoff-commands': 'When the user has to run a command for the agent, hand them a short script file, not a long one-liner that terminal wrapping breaks.',
-  'llm-bench': 'Benchmark local LLM servers without lying to yourself: context from the model, speed measured on the client, machine state sampled during every run, first-row checks for a new runtime (mlx-vlm gotchas), colima mounts.',
+  'llm-bench': 'Benchmark local LLM servers without lying to yourself: context from the model, speed measured on the client, machine state sampled during every run, a preflight that catches cache/thinking/context defaults, first-row checks for a new runtime (mlx-vlm gotchas), colima mounts.',
   'agents-md': 'One instructions file: everything in AGENTS.md, CLAUDE.md a two-line @AGENTS.md stub. Template, migration steps, branch-conflict fix.',
   'worktree-hygiene': 'Mark agent experiments as throwaway (detached or exp/<agent>/* worktrees under .scratch/, results in docs/experiments.md) and a dry-run-first gc that archives unpushed commits, then removes idle, clean, unbusy ones.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
