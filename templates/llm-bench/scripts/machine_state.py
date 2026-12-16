@@ -2,7 +2,7 @@
 """Sample a Mac's state while a benchmark runs, so every result says what else the machine was doing.
 
   machine_state.py sample OUT.jsonl [--interval 5] [--until-pid PID] [--label TEXT]
-      First line: host facts (name, chip, memory, macOS, uptime, ~/.fleet/claim, gpu.lock holder).
+      First line: host facts (name, model id, chip, CPU and GPU core counts, memory, GPU wired limit, macOS, uptime, ~/.fleet/claim, gpu.lock holder).
       Then every --interval s: load average, memory pressure free %, swap, wired and compressed GB, GPU device and
       renderer utilisation % and GPU memory in use (ioreg, no sudo), thermal/performance warnings (pmset), disk MB/s
       (iostat), and the top 6 processes by CPU. Stops when --until-pid exits (or on SIGTERM/SIGINT).
@@ -37,6 +37,12 @@ def host_facts(label):
         claim = open(p).read().strip().replace("\n", "; ")
     return {"kind": "host", "t": time.time(), "label": label, "host": sh("scutil --get LocalHostName").strip(),
             "chip": sh("sysctl -n machdep.cpu.brand_string").strip(),
+            "model_id": sh("sysctl -n hw.model").strip(),
+            # perflevel names differ by chip: Performance/Efficiency on M4, Super/Performance on M5
+            "cpu_cores": " + ".join(f'{sh(f"sysctl -n hw.perflevel{i}.physicalcpu").strip()} {sh(f"sysctl -n hw.perflevel{i}.name").strip()}'
+                                    for i in (0, 1) if sh(f"sysctl -n hw.perflevel{i}.physicalcpu").strip()),
+            "gpu_cores": (re.search(r'"gpu-core-count"\s*=\s*(\d+)', sh("ioreg -rc AGXAccelerator -d 1")) or [None, ""])[1],
+            "gpu_wired_limit_mb": sh("sysctl -n iogpu.wired_limit_mb").strip(),
             "mem_gb": round(int(sh("sysctl -n hw.memsize") or 0) / 2**30, 1),
             "macos": sh("sw_vers -productVersion").strip(), "uptime": sh("uptime").strip(), "claim": claim,
             "gpu_lock": sh("lsof -t ~/.cache/gpu.lock 2>/dev/null | xargs ps -o pid=,command= -p 2>/dev/null").strip()}
