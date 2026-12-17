@@ -26,20 +26,29 @@ th, td, h1, h2 { border-color: #3d444d; }
 
 ## Charts as SVG (READMEs included)
 
-GitHub and browsers pass the viewer's color scheme into an SVG loaded with `<img>`, so one file serves both.
-Draw with classes, not inline `fill`, and give the classes dark values first:
+Make chart SVGs dark only. An SVG loaded with `<img>` sees the operating system's color scheme, not the page's:
+on GitHub in dark theme on a Mac in light mode, a `prefers-color-scheme: light` block inside the SVG wins and the
+chart comes out white on a dark page. Draw with classes and dark values, and leave out the light media query:
 
 ```svg
 <style>
 .surf{fill:#191919}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#2e2e2e}.s0{fill:#338ced}.s1{fill:#e76624}
-@media (prefers-color-scheme: light){.surf{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}
-.grid{stroke:#e6e6e6}.s0{fill:#257de0}.s1{fill:#f47230}}
 </style>
 <rect width="100%" height="100%" rx="6" class="surf"/>
 ```
 
+If a light version is really wanted on GitHub, ship two files and pick with `<picture>`, whose `media` queries
+follow GitHub's theme:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/chart-light.svg">
+  <img src="docs/chart-dark.svg" alt="...">
+</picture>
+```
+
 Series colors take the dark-surface step of each hue, not the light one: the light steps lose contrast on a dark
-surface. Check both modes with a palette validator if the chart has more than two series.
+surface. Check the palette on the dark surface with a validator if the chart has more than two series.
 
 ## Raster output (PNG, PDF, screenshots)
 
