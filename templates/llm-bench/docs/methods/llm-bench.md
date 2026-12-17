@@ -37,7 +37,11 @@ and keep it next to the results (`scripts/machine_state.py`, stdlib Python, no s
 
 Each sample: load average, memory pressure free %, swap, wired and compressed GB, GPU device/renderer % and GPU memory
 (ioreg), thermal and performance warnings (pmset), disk MB/s (iostat), top processes. The summary flags every process
-that isn't yours and used 20% CPU or more. Check the host before starting too: who holds it, who holds the GPU lock.
+that isn't yours and used 20% CPU or more. It also reads temperatures, fan speed, thermal pressure and system watts
+without sudo (SMC and HID sensors), plus an optional room-temperature and wall-power source over HTTP
+(`MACHINE_STATE_AMBIENT_URL`), and sums energy so you can report tokens per joule. The sampler drops itself to
+background priority (efficiency cores, throttled I/O), so it doesn't take CPU from what it watches. Check the host
+before starting too: who holds it, who holds the GPU lock.
 
 What it catches: your own side jobs (a 313 GB file move at ~300 MB/s ran during two benchmark sessions and nothing in
 the results said so), other agents' jobs started on a host you reserved, swap growth, thermal throttling. If your
@@ -105,3 +109,56 @@ add the volume to colima's mounts.
 bash reads a script as it executes. Copying a new version over a running driver (`scp`, `cp`) rewrites the same
 inode and the running instance can execute garbage. Write the new file next to it and `mv` it into place: the
 running bash keeps the old inode.
+
+
+## 9. Swap: check it before the run, record it per row
+
+An idle process holding memory you don't see can still cost you. On a 48 GB Mac an idle voice server sat on 23 GB of
+compressed and swapped memory for days; the first prefill after mlx-vlm loaded 32 GB of weights ran at 294-369 tok/s
+instead of ~640, because the kernel was compressing and decompressing that process's pages. Other engines on the same
+machine showed no swap-ins at all, so the damage was invisible unless you looked per engine.
+
+- Before a run: `sysctl vm.swapusage`. Don't start with more than ~2 GB swapped; find the holder (`footprint`, top
+  by compressed memory) and clear it, or write down why not.
+- Per row: swap used at start and end, and the swap-in / decompression deltas from `vm_stat` during the row. With
+  those you can show which rows were touched instead of guessing.
+
+## 10. Comparing against other engines: run them their way
+
+A comparison is only as good as the worst-configured competitor in it. Before publishing:
+
+- Use each project's own recommended settings for its default and its fastest mode, from its README, launch script
+  or docs, and cite the file and commit. Every flag you turn off (an accelerator path, a cache, a drafter, a KV
+  format) needs a written reason, or a rerun with it on.
+- Run the paths they advertise. If their headline number comes from a CLI bench and you measured their HTTP server,
+  measure the CLI too, on your prompts.
+- Same weights where possible; otherwise record each file's quant type, bits per weight and size, and add a closer
+  match (a GGUF at the same bits per weight as the MLX file) rather than comparing a 35 GB file to a 32 GB one silently.
+- Same prompts, same context size, same generation length, same chat template and thinking setting for everyone.
+  Short canned prompts favor speculative decoding (code drafts well); long real text is harder. Say which you used.
+- Same retry and contention rules for every engine, applied the same way; record retries per row.
+- Have someone hostile review the method before you publish: "what would their maintainer object to?"
+
+## 11. "Lossless" speculative decoding: check it against the engine's own greedy
+
+A speculative mode is lossless when its output equals the same engine's plain greedy output, token for token. Many
+aren't: verifying k tokens in one batched pass rounds differently from k one-token passes, so the greedy argmax
+flips somewhere and the text diverges (in practice within 3 to 80 tokens). Check every engine's claim the same way:
+plain greedy stream and speculative stream, same prompt, 256 tokens, report the first differing position. Quality
+differences between engines are a separate question: teacher-force each engine's own tokens through a reference
+model and compare agreement and KL.
+
+## 12. One GPU, many agents: hold the lock only for GPU work
+
+With several agents sharing a benchmark Mac through a lock file (`lockf -k ~/.cache/gpu.lock cmd`), the lock must
+wrap only the GPU run. One agent wrapped `tar -xf -` (waiting on a stdin pipe) and another wrapped a full build in
+the lock; the benchmark queued behind them for minutes. Copy, extract and build first without the lock (at
+background priority), then `lockf -k ~/.cache/gpu.lock ./run.sh`. A benchmark driver should take the lock per row,
+not for the whole run, so short tests can slot in between rows without ever landing inside one.
+
+## 13. Pin the prompts and refuse anything else
+
+Publish numbers only from a prompt set anyone can rebuild: public sources (book text, source code at a tagged
+release), a pinned tokenizer revision, exact lengths, a manifest with sha256 of every prompt file. Make the bench
+script refuse unpinned prompt files unless an override is set, and write the prompt set name and hash into every
+row. Old numbers measured on anything else get removed, not footnoted.
