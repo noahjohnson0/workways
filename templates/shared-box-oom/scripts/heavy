@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# heavy: run one heavy job at a time on a shared Linux box, under a memory cap.
+#
+# Several coding agents share one machine. When each starts its own render,
+# segmentation, reconstruction or fitting job in parallel, RAM fills, and on WSL2 the
+# guest OOM takes down the whole VM, not just the job. Every heavy job (GPU or
+# CPU-only) goes through this wrapper:
+#   1. a machine-wide flock, so one heavy job runs at a time (queue, or refuse)
+#   2. a free-memory gate: wait until MemAvailable >= HEAVY_MIN_FREE_GB
+#   3. a per-job memory cap: systemd-run --user --scope with MemoryMax and no swap,
+#      so a job that goes over is killed alone; prlimit --as as a fallback
+#
+# usage: heavy [--name NAME] [--mem SIZE] [--no-wait] [--] CMD [ARGS...]
+#        heavy status
+#
+# env (flags win over env):
+#   HEAVY_LOCK          lock file, the same path for every agent (default /tmp/heavy.lock)
+#   HEAVY_MEM           per-job cap as a systemd size, e.g. 12G (default 12G); 0 = no cap
+#   HEAVY_MIN_FREE_GB   wait until this many GB are available before starting (default 8); 0 = skip
+#   HEAVY_LOCK_WAIT     seconds to wait for the lock (default 21600); 0 = refuse when busy
+#   HEAVY_FREE_WAIT     seconds to wait for free memory (default 1800)
+#   HEAVY_AS_FALLBACK   1 = cap with prlimit --as when the systemd cap does not work (default 1).
+#                       Set 0 for CUDA jobs: an address-space limit breaks CUDA init.
+#
+# exit: the job's own status, or 75 when the lock or the memory never came free.
+# Linux only (flock, prlimit and systemd-run come from util-linux and systemd).
+set -euo pipefail
+
+lock=${HEAVY_LOCK:-/tmp/heavy.lock}
+mem=${HEAVY_MEM:-12G}
+min_free=${HEAVY_MIN_FREE_GB:-8}
+lock_wait=${HEAVY_LOCK_WAIT:-21600}
+free_wait=${HEAVY_FREE_WAIT:-1800}
+as_fallback=${HEAVY_AS_FALLBACK:-1}
+name=""
+
+usage() { sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; }
+log() { printf 'heavy: %s\n' "$*" >&2; }
+avail_gb() { awk '/^MemAvailable:/ { printf "%d", $2 / 1048576 }' /proc/meminfo; }
+
+to_bytes() {   # 12G -> bytes
+  local n=${1%[KkMmGgTt]} u=${1#"${1%[KkMmGgTt]}"}
+  case $u in
+    K|k) echo $((n << 10)) ;; M|m) echo $((n << 20)) ;;
+    G|g) echo $((n << 30)) ;; T|t) echo $((n << 40)) ;; *) echo "$n" ;;
+  esac
+}
+
+# The cap only counts if the kernel enforces it: run a probe inside a capped scope and
+# read its own cgroup's memory.max. Fails on cgroup v1/hybrid, without systemd, or
+# without a user manager (no `systemd-run --user`).
+systemd_cap_works() {
+  local got
+  got=$(systemd-run --user --scope -q -p MemoryMax=1G -- \
+    sh -c 'cat "/sys/fs/cgroup$(sed -n "s/^0:://p" /proc/self/cgroup)/memory.max"' 2>/dev/null) || return 1
+  [ "$got" = 1073741824 ]
+}
+
+status() {
+  if [ -e "$lock" ] && ! flock -n "$lock" true 2>/dev/null; then
+    echo "lock: held ($lock)"
+    [ -s "$lock.owner" ] && sed 's/^/  /' "$lock.owner"
+  else
+    echo "lock: free ($lock)"
+  fi
+  echo "available: $(avail_gb) GB (start gate: $min_free GB)"
+  if systemd_cap_works; then echo "memory cap: systemd-run scope"; else echo "memory cap: systemd scope not enforced here"; fi
+  if pgrep -x earlyoom >/dev/null 2>&1 || systemctl is-active -q systemd-oomd 2>/dev/null; then
+    echo "oom guard: running"
+  else
+    echo "oom guard: none (install earlyoom)"
+  fi
+}
+
+[ $# -gt 0 ] || { usage >&2; exit 2; }
+[ "$1" = status ] && { status; exit 0; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --name) name=$2; shift 2 ;;
+    --mem) mem=$2; shift 2 ;;
+    --no-wait) lock_wait=0; shift ;;
+    -h|--help) usage; exit 0 ;;
+    --) shift; break ;;
+    -*) log "unknown option: $1"; exit 2 ;;
+    *) break ;;
+  esac
+done
+[ $# -gt 0 ] || { log "no command given"; exit 2; }
+name=${name:-$(basename "$1")}
+
+# 1. the lock. fd 9 is inherited by the job, so the lock is held until the job exits,
+# even if this wrapper is killed first.
+old_umask=$(umask); umask 000
+exec 9>>"$lock"
+umask "$old_umask"
+if ! flock -n 9; then
+  holder=$(head -n 1 "$lock.owner" 2>/dev/null || echo unknown)
+  if [ "$lock_wait" -eq 0 ]; then log "busy, held by: $holder"; exit 75; fi
+  log "queued behind: $holder (waiting up to ${lock_wait}s)"
+  flock -w "$lock_wait" 9 || { log "lock still busy after ${lock_wait}s, giving up"; exit 75; }
+fi
+printf '%s pid=%s user=%s since=%s\n  %s\n' "$name" "$$" "$(id -un)" "$(date '+%F %T')" "$*" > "$lock.owner"
+trap 'grep -q "pid=$$ " "$lock.owner" 2>/dev/null && rm -f "$lock.owner"' EXIT
+
+# 2. the free-memory gate, checked after the lock: light jobs outside it still use RAM.
+if [ "$min_free" -gt 0 ] && [ "$(avail_gb)" -lt "$min_free" ]; then
+  log "$(avail_gb) GB available, waiting for $min_free GB (up to ${free_wait}s)"
+  deadline=$((SECONDS + free_wait))
+  while [ "$(avail_gb)" -lt "$min_free" ]; do
+    [ $SECONDS -lt $deadline ] || { log "only $(avail_gb) GB available after ${free_wait}s"; exit 75; }
+    sleep 15
+  done
+fi
+
+# 3. the cap.
+run=("$@") cap="none"
+if [ "$mem" != 0 ]; then
+  if systemd_cap_works; then
+    run=(systemd-run --user --scope -q -p MemoryMax="$mem" -p MemorySwapMax=0 -- "$@")
+    cap="MemoryMax=$mem"
+  elif [ "$as_fallback" = 1 ] && command -v prlimit >/dev/null; then
+    run=(prlimit --as="$(to_bytes "$mem")" -- "$@")
+    cap="prlimit --as=$mem (address space, not RSS)"
+    log "systemd memory cap not enforced here; using prlimit --as. CUDA jobs fail under it: HEAVY_AS_FALLBACK=0"
+  else
+    log "WARNING: no memory cap in effect; an OOM here can take the whole box down"
+  fi
+fi
+
+log "start $name (cap: $cap, available: $(avail_gb) GB)"
+set +e
+"${run[@]}"
+rc=$?
+set -e
+if [ $rc -eq 137 ]; then
+  log "$name was SIGKILLed (exit 137): over its cap ($mem) or picked by earlyoom"
+else
+  log "end $name (exit $rc)"
+fi
+exit $rc

@@ -1,0 +1,22 @@
+# Copy to %UserProfile%\.wslconfig on the Windows host, then run `wsl --shutdown`.
+# Applies to every WSL2 distro. Values below are for a 64 GB host; scale them.
+# Keep comments on their own lines.
+
+[wsl2]
+# About 70% of host RAM. The rest is for Windows, the GPU driver and anything
+# running on the host side. Too high and the host starts paging under the VM.
+memory=44GB
+# 8-16 GB. Swap buys time for earlyoom to act; it is not extra working memory.
+swap=16GB
+
+[experimental]
+# Hand freed guest page cache back to Windows over time instead of holding it.
+autoMemoryReclaim=gradual
+# Let the distro's ext4.vhdx shrink when files are deleted.
+sparseVhd=true
+
+# Inside the distro, /etc/wsl.conf must enable systemd for `heavy`'s memory cap
+# (systemd-run --user --scope) and for earlyoom as a service:
+#
+#   [boot]
+#   systemd=true

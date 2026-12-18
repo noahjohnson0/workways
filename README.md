@@ -148,6 +148,14 @@ Agents wait on long jobs with `until <check>; do sleep N; done`, often over ssh 
 - `scripts/waiter-sweep.sh`: lists `sh/bash/zsh -c` wait loops older than `--min` minutes on local or ssh hosts, flags `SELF` (pgrep pattern matches a waiter), `STALE` (files it names missing or idle) and `no-deadline`; dry run unless `--kill`, which only SIGTERMs `SELF` or `STALE` loops; skips `while true` supervisors
 - `docs/methods/waiter-loops-agents.md`: the short block to paste into `AGENTS.md`
 
+### `shared-box-oom`
+Several coding agents on one shared Windows/WSL GPU box each start their own heavy jobs (renders, segmentation, 3D reconstruction, fitting) in parallel. System RAM runs out, not VRAM, and inside WSL2 the guest OOM takes down the whole VM: every `wsl` call returns `Wsl/Service/E_UNEXPECTED`, and every job and tmux session is lost. An advisory GPU lock did not prevent it, because not every agent used it and CPU-only jobs never touched it. The fix is one enforced lock for every heavy job, a memory cap per job, and an OOM guard that acts before the kernel does.
+- `scripts/heavy`: run a job under a machine-wide `flock` (queue, or refuse with `--no-wait`), after a free-RAM gate, inside a `systemd-run --user --scope` with `MemoryMax` and no swap; checks the cap is really enforced and falls back to `prlimit --as`; `heavy status` shows the holder, free RAM, cap and OOM guard. Configured through `HEAVY_*` env vars
+- `docs/methods/shared-box-oom.md`: the incident, the eight-point fix (lock, cap, earlyoom, `.wslconfig` sizing and the vhdx-on-C: trap, free-RAM gate, detached checkpointed stages, recovery, the agent rule), settings and gotchas (the job inherits the lock fd, `/tmp` and `protected_regular` with several users, Windows-side jobs bypass the lock)
+- `docs/methods/shared-box-oom-agents.md`: the short block to paste into `AGENTS.md`
+- `scripts/wsl-recover.ps1`: elevated host script for a wedged VM: `wsl --shutdown`, kill leftover WSL processes, `Restart-Service WslService`, check C: free space, verify with a real command
+- `scripts/wslconfig.example`: `memory=` about 70% of host RAM, 8-16 GB swap, `autoMemoryReclaim=gradual`, and the `wsl.conf` line that enables systemd
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
