@@ -8,4 +8,6 @@
 - Exit 75 means the lock or the memory never came free; wait or ask, do not bypass it. Exit 137 means the job hit its
   memory cap; make it smaller, do not remove the cap.
 - Long jobs: `setsid nohup`, split into stages that write a done-marker, so a restart resumes instead of redoing work.
-- If `wsl` returns `E_UNEXPECTED`, run `scripts/wsl-recover.ps1` on the host (elevated), then resume from checkpoints.
+- If `wsl` returns `E_UNEXPECTED`, the host watchdog (`scripts/wsl-watchdog.ps1`) restarts WSL within a few minutes;
+  if it does not, run `scripts/wsl-recover.ps1` on the host (elevated). Then resume from checkpoints.
+- After an unexplained restart, check `journalctl -b -1 | grep oom-kill` before blaming anything else.
