@@ -127,6 +127,13 @@ if [ "$mem" != 0 ]; then
   fi
 fi
 
+# Snap apps escape the cap: snapd moves them into their own snap.<name>.*.scope, outside
+# ours. The lock still holds (the fd is inherited); the memory guard is earlyoom.
+resolved=$(command -v -- "$1" 2>/dev/null || true)
+case "$resolved" in
+  /snap/bin/*) log "WARNING: $1 is a snap ($resolved); snapd moves it out of this scope, so the memory cap does not apply" ;;
+esac
+
 log "start $name (cap: $cap, available: $(avail_gb) GB)"
 set +e
 "${run[@]}"
