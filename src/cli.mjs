@@ -34,6 +34,7 @@ export const CLUSTERS = {
   'imessage': 'Send and read iMessages from a Mac agent: AppleScript send script, a chat.db reader that decodes attributedBody, an ASCII-art fitter that keeps art aligned in proportional-font bubbles at iPhone and Mac sizes, and the gotchas (bare link bubbles, permissions, group chats).',
   'focus-shift': 'Text inputs must not move when focused: causes by platform (AppKit field editor rounding at fractional scales, SwiftUI placeholder overlays, CSS :focus box changes and iOS zoom, Android decoration boxes), a four-state ink-diff check for AppKit (Swift) and the web (Playwright), a :focus CSS/Tailwind lint, and a field editor alignment fix.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
+  'landing-throughput': 'Keep many parallel agents landing instead of waiting: measure where agent time goes from transcripts, fix the one bottleneck first, reorder the rest, landing rules for helpers, and limits that hurry does not change.',
 };
 
 export function list() {
