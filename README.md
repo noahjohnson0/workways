@@ -30,6 +30,10 @@ Flags: `--dest <dir>`, `--force`, `--dry-run`.
 
 ## Clusters
 
+### calibrated-gates
+
+- `docs/methods/calibrated-gates.md`: calibrate every gate row on a human-approved exemplar, pair gate pass with reviewer verdict, scripted manoeuvre suites in real-world bands for feel, live tuning knobs, and stalled-agent alerts. Each rule comes with what skipping it cost.
+
 ### `method`
 Shipping methodology: atomic-PR, ephemeral worktree, manual-QA gate, PR-screenshot rule. Drops a `docs/methods/` Markdown bundle you can adapt and link from your `AGENTS.md` / `CONTRIBUTING.md`.
 
