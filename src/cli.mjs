@@ -25,6 +25,7 @@ export const CLUSTERS = {
   'waiter-loops': 'Wait on agent jobs without leaving shell loops behind: deadlines, pid files over pgrep -f (which can match the waiter itself), and a sweep that finds and kills orphaned waiters across ssh hosts.',
   'worktree-hygiene': 'Mark agent experiments as throwaway (detached or exp/<agent>/* worktrees under .scratch/, results in docs/experiments.md) and a dry-run-first gc that archives unpushed commits, then removes idle, clean, unbusy ones.',
   'shared-box-oom': 'Keep several agents from OOMing a shared Linux/WSL box: OOMPolicy=continue so one OOM kill does not take init.scope and the VM, a heavy wrapper (one flock for every heavy job, a free-RAM gate, a systemd-run MemoryMax cap), earlyoom, .wslconfig sizing, checkpointed stages, and a recovery script plus watchdog for a wedged WSL VM.',
+  'commit-as-you-build': 'Reusable workflows are built reusable and committed from the start: tool vs output, where each lives, per-step commits for multi-agent work, a kickoff checklist, and an audit for untracked tools in every worktree (including ones under .scratch/).',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
 };
 
