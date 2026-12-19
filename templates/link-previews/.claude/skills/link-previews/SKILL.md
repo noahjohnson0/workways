@@ -30,6 +30,6 @@ on the deployed page. Full rules and gotchas: `docs/methods/link-previews.md`.
 - "No title or meta tags in the raw HTML" means the tags are set by JavaScript. Prerender the head.
 - If the check passes and the card is still bare, it is a cache: re-test with `?v=2`, or re-scrape in the
   Facebook Sharing Debugger or LinkedIn Post Inspector.
-- A link you sent through AppleScript (`tell application "Messages" to send ...`) arrives as plain text with no
-  card, however good the tags are. Don't use that to test. Tell the person to paste the link into Messages by
+- A link you sent through AppleScript (`tell application "Messages" to send ...`) shows only
+  a bare link bubble (domain and a Safari compass icon, no title or image), however good the tags are. Don't use that to test. Tell the person to paste the link into Messages by
   hand, and say so when you send links for them that way.
