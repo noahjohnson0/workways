@@ -199,3 +199,22 @@ Rules for the outlet:
   Describe hardware by its product specs (model, chip, cores, memory, bandwidth), never by its hostname.
 - Why a script and not a read: hostnames, home paths and private names hide in commands, meta tags and data
   files that nobody rereads before a push.
+
+## 12. Re-order the queue after every result
+
+The list of planned experiments is not a plan to be worked off from top to bottom. When a result comes in, look at the
+whole queue again and run next what gets to the best final result soonest.
+
+- Put first what can gain the most per hour of the scarce resource (the one GPU, the one device, the reviewer), and
+  what other work waits for: a check that unblocks a merge, a short probe that can rule out a week of building.
+- Cheap tests that can kill an idea come before the expensive build of it.
+- Drop or push back a run whose answer no longer changes a decision. Confirmation runs, extra repeats and polish wait
+  while something with a larger expected gain is ready.
+- Two ideas that depend on each other run in the order that makes the second one's result usable: if B only pays
+  together with A, A goes first.
+- Whoever owns the queue may re-order it without asking. Say in one line what moved and why, in the journal.
+- What does not move: a measurement that is already running is finished (or stopped for a stated reason, and logged),
+  the interleaved order of arms inside one comparison stays as planned, and a preregistration is not changed because
+  its experiment moved. Re-ordering picks which question is answered next, never which answer is kept.
+- Why: queues fill in the order ideas come up. First come, first served lets a long run that only confirms something
+  hold the device while a ten-minute test that would decide the next build waits behind it.

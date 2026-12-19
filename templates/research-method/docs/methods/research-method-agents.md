@@ -20,6 +20,10 @@ which has the reasons and the failures behind each rule.
   A research claim needs prior work written down, a 95% interval excluding zero on a preregistered measure, and a
   replication on a second seed set and a second model, scale or machine. A wide null is "not detectable at this
   sample size", never "no effect".
+- Re-order the queue of experiments after every result, without asking: first what gains the most per hour of the
+  scarce resource or unblocks other work, cheap tests that can kill an idea before its build, and nothing whose answer
+  no longer changes a decision. Note what moved and why. Running measurements are finished, and the order of arms
+  inside a comparison and the preregistration stay as they are.
 - Negative results get a verdict (adopt, reject, park), the reason, and what would have to change to retry.
 - Every row records quality and cost (speed, wall time, memory). Every run writes to a new directory named for
   its author and start time; never reuse or delete another run's directory. Evidence is committed the same day;
