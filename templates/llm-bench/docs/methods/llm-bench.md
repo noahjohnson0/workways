@@ -48,6 +48,21 @@ the results said so), other agents' jobs started on a host you reserved, swap gr
 fleet already scrapes node_exporter into Prometheus or VictoriaMetrics, past windows can be recovered from there,
 but only for what it scrapes; GPU % usually needs a textfile collector fed from ioreg.
 
+### Energy, and why phones need care
+
+Put joules per token and mean watts in every result row, next to tok/s, and name the source. Write "not measured" when there is no valid
+reading. Two units or two engines that run at the same speed can differ a lot in energy, and on a phone that decides how soon it throttles.
+
+- **Battery current with the cable in is useless for this.** It shows what flows into or out of the battery, so the charger hides the load
+  ([Perfetto's notes](https://perfetto.dev/docs/data-sources/battery-counters)). Unplug and run adb over Wi-Fi, or use a hub that can cut the power.
+- **Some phones have energy counters per part** (CPU, GPU, NPU). `adb shell dumpsys powerstats` lists the channels, perfetto's `android.power`
+  source reads them with `collect_power_rails`. Not every device has them.
+- **Check a counter before you trust it:** it must rise under load, the right channel must react to the right unit, and you need to know how often
+  it updates. A listed channel can be dead.
+- **Say what is missing.** Memory is often not its own channel, and it is a large share of LLM decode.
+- **Subtract idle**, measured in the same session with the screen in the same state, and give both numbers.
+- **Validate before the first long run, not after the last.** A log full of readings that mean nothing looks exactly like a good one.
+
 ## 4. Name the machine completely
 
 "M4 Pro" is not a machine. The same chip name ships with different CPU and GPU core counts, memory sizes and
