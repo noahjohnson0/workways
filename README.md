@@ -198,6 +198,13 @@ Give scripts and coding agents passwords without leaving them in env vars or `.e
 - `docs/methods/touchid-secrets.md`: the pattern, calling it from code, the three dead ends with their exact errors, and what it does and does not protect against
 - `.claude/skills/touchid-secrets/SKILL.md`: agent rules: warn before a prompt, one read per run, never print the secret, take a denial as no
 
+### `landing-throughput`
+A lead agent runs many helpers on one repository, and little lands. The limit is rarely the code: it's one busy machine, one lock, one broken CI worker or one unanswered question. The method measures where agent time goes, fixes the one bottleneck first, reorders the rest and measures again, without dropping checks.
+- `docs/methods/landing-throughput.md`: the loop, the order of work, signs and their usual causes, rules for helpers, what the lead does, gotchas
+- `docs/methods/landing-throughput-agents.md`: the short block to paste into `AGENTS.md`
+- `scripts/agent-time.py`: reads Claude Code transcripts and prints hours per kind of work (builds, queues, CI, polling), plus the last step of every active agent. Python standard library only, kinds can be replaced with `--rules`
+- `.claude/skills/unblock-landing/SKILL.md`: runs the loop when someone asks what the bottleneck is
+
 ### `link-previews`
 Every public page ships a rich link-preview card (title, description, large image in iMessage, Slack, X, Facebook, LinkedIn), and a site isn't done until an unfurl check passes. Failures behind it: a new article that showed as a bare domain card, and links sent by an agent through AppleScript, which show in Messages as a bare link bubble with no title or image whatever the page's tags say.
 - `docs/methods/link-previews.md`: the per-page tag set, image rules (1200x630, JPEG/PNG, under 1 MB, public, no redirects), per-page images rendered at build time with a site-wide fallback, gotchas (Cloudflare bot protection, tags set by JavaScript, relative image URLs, oversized images, slow first byte, per-UA pages, caches and how to re-scrape, the AppleScript send), and a block for `AGENTS.md`

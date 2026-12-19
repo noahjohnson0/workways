@@ -30,6 +30,7 @@ Clusters:
   commit-as-you-build  Commit tools as you build them; audit untracked tools in all worktrees
   research-method   Question, prior work, prereg, controls, CIs, replication, privacy scan
   link-previews     Rich link cards on every public page + an unfurl check
+  landing-throughput  Find and fix what keeps parallel agents from landing + a time report from transcripts
   claims-and-docs   Traceable numbers, full machine specs, fair comparisons, short docs
   imessage          Send/read iMessages from a Mac + aligned ASCII art in bubbles
   focus-shift       Text inputs must not move on focus: causes + a rendered check
