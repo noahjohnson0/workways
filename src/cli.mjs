@@ -29,6 +29,7 @@ export const CLUSTERS = {
   'ai-asset-pipeline': 'Generative images to rigged, game-ready hard-surface assets: intent-prompted seed, 8 anchor views with opaque glass, pinned video, fit (BiRefNet, VGGT) with silhouette/ends/dims gates, rebuild as a constructed asset, rig swept through full travel, numeric QA gate and viewer, compute and multi-agent rules.',
   'research-method': 'Run experiments that hold up: log search first, written prior-work check, preregistration before runs, controls and correctness gates, intervals and replication before any public claim, exploration vs result labels, negative results, checker and outside reviews, a private lab vs public outlet split with a privacy scanner. Templates for each step.',
   'claims-and-docs': 'Numbers a reader can check: every number traced to a committed row, a script and pinned inputs, the machine named completely, fair like-with-like comparisons, exact correctness claims, a short README with detail in docs/, short posts with no incident logs, and a docs-check CI gate. AGENTS.md block and README/benchmarks templates.',
+  'memory-paths': 'Before calling a kernel memory-bound: list every path from RAM to the arithmetic (plain loads, DMA into on-chip memory, other buffer types), measure each with the real work running, double-buffer the copies.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
 };
 

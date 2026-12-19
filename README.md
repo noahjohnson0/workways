@@ -184,6 +184,12 @@ How a project states its numbers so a skeptical reader can trace each one to a r
 - `docs/templates/project-README.md`, `docs/templates/benchmarks.md`: skeletons with the machine and software tables built in
 - `scripts/docs-check.mjs`: size budgets, dead relative links and inline-code paths (errors); clock times, dates in prose, agent chatter, "was not recorded", superlatives and exclamation marks (warnings, or errors with `--strict`); skips `docs/templates/` and `docs/methods/` by default. No dependencies
 
+### `memory-paths`
+
+"Memory is the limit" usually means one path to memory was measured. Accelerators have others, such as a copy engine into on-chip memory that can be twice as fast as plain loads.
+
+- `docs/methods/memory-paths.md`: the check (bytes per step, every path listed, published numbers kept apart from your own, each path measured with the real arithmetic running), what goes wrong with copy engines, and a block for AGENTS.md
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
