@@ -27,6 +27,7 @@ export const CLUSTERS = {
   'shared-box-oom': 'Keep several agents from OOMing a shared Linux/WSL box: OOMPolicy=continue so one OOM kill does not take init.scope and the VM, a heavy wrapper (one flock for every heavy job, a free-RAM gate, a systemd-run MemoryMax cap), earlyoom, .wslconfig sizing, checkpointed stages, and a recovery script plus watchdog for a wedged WSL VM.',
   'commit-as-you-build': 'Reusable workflows are built reusable and committed from the start: tool vs output, where each lives, per-step commits for multi-agent work, a kickoff checklist, and an audit for untracked tools in every worktree (including ones under .scratch/).',
   'ai-asset-pipeline': 'Generative images to rigged, game-ready hard-surface assets: intent-prompted seed, 8 anchor views with opaque glass, pinned video, fit (BiRefNet, VGGT) with silhouette/ends/dims gates, rebuild as a constructed asset, rig swept through full travel, numeric QA gate and viewer, compute and multi-agent rules.',
+  'research-method': 'Run experiments that hold up: log search first, written prior-work check, preregistration before runs, controls and correctness gates, intervals and replication before any public claim, exploration vs result labels, negative results, checker and outside reviews, a private lab vs public outlet split with a privacy scanner. Templates for each step.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
 };
 

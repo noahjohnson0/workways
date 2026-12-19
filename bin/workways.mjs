@@ -27,6 +27,7 @@ Clusters:
   browser-attach    Drive your real browser: OpenCode Browse, or fallbacks
   ai-asset-pipeline  Image model to rigged 3D game asset: views, fit, rebuild, rig, QA
   commit-as-you-build  Commit tools as you build them; audit untracked tools in all worktrees
+  research-method   Question, prior work, prereg, controls, CIs, replication, privacy scan
 
 Run "workways list" for the full, live set.
 
