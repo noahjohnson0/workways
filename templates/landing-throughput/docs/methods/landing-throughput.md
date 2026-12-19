@@ -58,6 +58,9 @@ Faster must not mean less checked. Don't drop a test, raise a limit or skip a pl
 ## Gotchas
 
 - **The safety net can be the bottleneck.** Automatic reverts caused by a broken worker cost more than the faults they caught. Read the failed job before landing the same change again.
+- **Know every way a change goes live.** "Nobody deploys" held back the helpers, but the app's own update channel shipped the same commit within the hour, and the fault it was meant to hold back happened. Before relying on a hold, list every path: release jobs, auto-updaters, deploy-on-merge, a teammate's install script. Hold the change itself, with a flag or by not landing it.
+- **A red test everyone knows about still costs everyone.** Each helper reruns and explains it again. Give it one owner the second time it's reported.
+- **The machine you pass data through can drop out.** Send large copies in parts, check each part, and retry only the part that failed.
 - **Landed isn't live.** Keep a list of what is landed but not deployed, and what blocks each deploy.
 - **Pausing other work is a favor with an end.** Write down who paused what, and give the machine back.
 - **More helpers add load.** Before starting one, ask which machine it'll test on.
