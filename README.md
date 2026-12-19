@@ -10,7 +10,12 @@
 </tr>
 </table>
 
-**Agentic workflows, skills, and methods for AI coding agents.** Battle-tested patterns pulled out of real Claude Code projects and packaged so you can drop them into your own. Most clusters ship a ready-to-use `.claude/` skill or an `AGENTS.md`-linkable method, so your agent picks up the capability the moment it lands: drive a real logged-in browser, run parallel e2e suites, attach screenshots to PRs, see UI options side by side.
+**Skills, methods and tools for people who work with AI coding agents all day.** Everything here came out of real projects built with Claude Code and other agents.
+
+- **For the agent:** skills and `AGENTS.md`-linkable methods it picks up as soon as they land, such as driving a logged-in browser, running parallel e2e suites, attaching screenshots to PRs and cleaning up its own worktrees.
+- **For you:** fixes for the setup you run agents from, such as Option+Arrow in the shell matching Claude Code's prompt, Touch ID on the secrets a script reads, and commands that survive being pasted into a terminal.
+
+A cluster belongs here if it came out of working with agents and would help someone else who does.
 
 Distributed as a scaffolder, not a runtime dependency: `npx workways add <cluster>` copies the files into your repo so you own and edit them, instead of depending on `workways` at runtime.
 
@@ -125,7 +130,7 @@ For repos where several agents each work in their own worktree and open their ow
 - `.claude/skills/merge-when-green/SKILL.md` — the agent-facing procedure: scope the conflict, re-import after rebase, judge the red check before debugging it
 
 ### `handoff-commands`
-When the agent can't run a command itself (a permission classifier denied it, it needs `sudo`) and asks the user to run it with `! <command>`, a long one-liner breaks: the terminal wraps the paste, so a `cd` path splits mid-word and an `&&` lands at the start of a line (`parse error near '&&'`). Write a short script instead and ask for `! bash ~/<task>.sh`.
+When the agent can't run a command itself (a permission classifier denied it, it needs `sudo`) and asks the user to run it with `! <command>`, a long one-liner breaks: the terminal wraps the paste, so a `cd` path splits mid-word and an `&&` lands at the start of a line (`parse error near '&&'`). Write a short script in the project's gitignored `.scratch/` instead and ask for `! bash <path>`.
 - `docs/methods/handoff-commands.md`: the rule (`set -euo pipefail`, a comment saying what it does, a verification step at the end, nothing typed past about 60 characters) with a before/after example
 
 ### `llm-bench`
@@ -136,7 +141,7 @@ Benchmarking local models across runtimes (llama.cpp, MLX) and against older run
 - `scripts/llm-ready.sh`: waits for a real one-token chat to succeed, then prints whether the server reports timings and whether the model reasoned
 
 ### `worktree-hygiene`
-Coding agents make a worktree and branch per idea and never remove them (one repo reached 998 worktrees and 954 local-only branches), and nothing marks which are experiments, so cleanup can't tell a dead end from the only copy of real work. The convention marks them at creation: a detached worktree or an `exp/<agent>/<name>` branch, under a gitignored `.scratch/`, with the result written to a committed `docs/experiments.md` before removal. Real work is a normal branch that gets pushed.
+Coding agents make a worktree and branch per idea and never remove them (one repo reached 998 worktrees and 954 local-only branches), and nothing marks which are experiments, so cleanup can't tell a dead end from the only copy of real work. The convention marks them at creation: a detached worktree or an `exp/<agent>/<name>` branch, in a `<repo>-worktrees/` folder next to the repo, with the result written to a committed `docs/experiments.md` before removal. Real work is a normal branch that gets pushed.
 - `docs/methods/worktree-hygiene.md`: the convention, the gc's checks, migrating a repo that predates it, and gotchas (`git status` resets the idle clock unless `GIT_OPTIONAL_LOCKS=0`, a rebase in progress is detached too, ignored files go with the worktree)
 - `scripts/wt-gc.sh`: dry run by default; removes detached or `exp/*` worktrees that are idle for `--hours`, clean, unlocked and have no process cwd inside, after tagging (`exp-archive/*`) or bundling any commit no surviving ref reaches; then archives and deletes idle `exp/*` branches. Bash 3.2-safe
 - `docs/methods/worktree-hygiene-agents.md`: the short block to paste into `AGENTS.md`

@@ -12,14 +12,14 @@ The fix is to mark throwaway work at creation time, in a way a script can read, 
 
 ```bash
 # detached: no branch at all (preferred for one-shot tries)
-git worktree add --detach .scratch/wt/<agent>-<name> origin/main
+git worktree add --detach ../<repo>-worktrees/<agent>-<name> origin/main
 
 # exp branch: when you need a name to come back to
-git worktree add -b exp/<agent>/<name> .scratch/wt/<agent>-<name> origin/main
+git worktree add -b exp/<agent>/<name> ../<repo>-worktrees/<agent>-<name> origin/main
 ```
 
 - `<agent>` is who made it (`claude`, `codex`, `cursor`, a person's handle), so a cleanup can be scoped to one agent's mess.
-- Experiment worktrees live under `.scratch/`, which is gitignored. Add `.scratch/` to `.gitignore` if it is missing.
+- Worktrees live in one folder next to the repo, `<repo>-worktrees/<agent>-<name>`, never inside it. Run the commands above from the main checkout. Inside the repo, a sweep of `.scratch/` can delete a worktree with work in it, and searches and file watchers in the main checkout walk every copy. The gc reads `git worktree list`, so it also finds worktrees made elsewhere.
 - Commit inside an experiment freely. Do not push `exp/*` branches; a pushed experiment is not throwaway anymore.
 
 **Before removing an experiment, record its result** in `docs/experiments.md` (committed, on a real branch), one entry per experiment:

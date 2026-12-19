@@ -23,8 +23,8 @@ ok()   { echo "  ok    $*"; }
 bad()  { echo "  FAIL  $*"; FAIL=1; }
 has_wt()  { git -C "$R" worktree list --porcelain | grep -qx "worktree $(cd "$1" 2>/dev/null && pwd -P || echo "$1")"; }
 has_br()  { git -C "$R" show-ref -q --verify "refs/heads/$1"; }
-expect_wt()    { if has_wt "$R/.scratch/wt/$1"; then ok "kept worktree $1"; else bad "worktree $1 should be kept"; fi; }
-expect_no_wt() { if [ ! -e "$R/.scratch/wt/$1" ] && ! git -C "$R" worktree list | grep -q "/wt/$1 "; then ok "removed worktree $1"; else bad "worktree $1 should be gone"; fi; }
+expect_wt()    { if has_wt "$R-worktrees/$1"; then ok "kept worktree $1"; else bad "worktree $1 should be kept"; fi; }
+expect_no_wt() { if [ ! -e "$R-worktrees/$1" ] && ! git -C "$R" worktree list | grep -q -- "-worktrees/$1 "; then ok "removed worktree $1"; else bad "worktree $1 should be gone"; fi; }
 expect_br()    { if has_br "$1"; then ok "kept branch $1"; else bad "branch $1 should be kept"; fi; }
 expect_no_br() { if ! has_br "$1"; then ok "deleted branch $1"; else bad "branch $1 should be gone"; fi; }
 
@@ -42,7 +42,7 @@ setup() { # $1 = dir. Builds the repo, sets R.
   printf '.scratch/\nbuild/\n' > "$R/.gitignore"
   git -C "$R" add .gitignore; git -C "$R" commit -qm init
   git -C "$R" remote add origin "$1/remote.git"; git -C "$R" push -q -u origin main
-  W="$R/.scratch/wt"; mkdir -p "$W"
+  W="$R-worktrees"; mkdir -p "$W"
   add() { git -C "$R" worktree add -q "$@"; }
 
   add -b exp/claude/busy "$W/busy" main
@@ -80,7 +80,7 @@ before=$(state)
 out=$(bash "$GC" -C "$R")
 echo "$out" | sed 's/^/    /'
 if [ "$before" = "$(state)" ]; then ok "dry run changed nothing"; else bad "dry run changed refs or worktrees"; fi
-echo "$out" | grep -q "would-rm .*/wt/detached " && ok "dry run plans detached" || bad "dry run plan missing detached"
+echo "$out" | grep -q "would-rm .*-worktrees/detached " && ok "dry run plans detached" || bad "dry run plan missing detached"
 
 out=$(bash "$GC" -C "$R" --apply)
 echo "$out" | sed 's/^/    /'
