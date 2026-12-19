@@ -197,3 +197,13 @@ small optimizations, and again after an OS update or a new model file, measure w
   job you have. Start it the day the change first runs, beside the speed work. Until the verdict is in, its speed is
   a test and not a result.
 - **Your own last record.** Before you repeat a claim, open the newest record. Older numbers stay in memory longest.
+
+## 15. Every compute unit, and no idle hardware
+
+When you write or tune an engine, list every unit the device has on day one: CPU, GPU, NPU, matrix units, copy
+engines. Each gets a plan or a measured reason against it. Otherwise the work stays on the unit the first version
+happened to use.
+
+The device is the scarce part. Write competing paths at the same time, and have the next test ready before the
+current one ends. Work waits for hardware, never for an agent. Code for a path that loses costs little next to hours
+in which the device had nothing to run.
