@@ -19,6 +19,7 @@ Clusters:
   dark-default      Previews, reports and charts start dark; light only on request
   agents-md         AGENTS.md holds the rules; CLAUDE.md is an @AGENTS.md stub
   llm-bench         Local LLM benchmarks: native context, client-side speed, runtime checks
+  memory-paths      Measure every path to memory before calling a kernel memory-bound
   touchid-secrets   Keychain secrets for scripts/agents, Touch ID on every read
   shared-box-oom   One capped heavy job at a time on a shared WSL/GPU box
   waiter-loops     Wait loops with deadlines + a sweep for orphaned waiters on ssh hosts
