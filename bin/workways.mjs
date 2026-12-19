@@ -25,6 +25,7 @@ Clusters:
   worktree-hygiene  Throwaway experiment worktrees + a gc that archives, then removes
   android-kernel-features  Dig a "missing" Android feature out of the kernel via kallsyms
   browser-attach    Drive your real browser: OpenCode Browse, or fallbacks
+  commit-as-you-build  Commit tools as you build them; audit untracked tools in all worktrees
 
 Run "workways list" for the full, live set.
 

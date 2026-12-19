@@ -158,6 +158,12 @@ Several coding agents on one shared Windows/WSL GPU box each start their own hea
 - `scripts/wsl-watchdog.ps1`: `-Install` registers a scheduled task that runs `wsl -e true` every minute and runs `wsl-recover.ps1` after 2 failures in a row
 - `scripts/wslconfig.example`: `memory=` about 70% of host RAM, 8-16 GB swap, `autoMemoryReclaim=gradual`, and the `wsl.conf` line that enables systemd
 
+### `commit-as-you-build`
+About 10 agents built a multi-stage asset pipeline over several days, and all of its tooling (161 files: driver, stages, QA gate, a three.js viewer, cloud GPU lane scripts, status logs) sat untracked in a worktree under the gitignored `.scratch/`. One cleanup sweep would have deleted it. Nobody committed because "commit only when asked" was read as "never", the `.scratch/` location made it feel disposable, no agent owned commits, and the tools grew as one-off scripts. The rule: reusable workflows are designed reusable from the start and always committed.
+- `docs/methods/commit-as-you-build.md`: the rule and the failure, telling a tool from an output, where each lives (tools committed, outputs in `.scratch/`, needed-later data in the repo or on shared storage with a pointer), per-step commit cadence for multi-agent work, an orchestrator kickoff checklist, the periodic audit and gotchas
+- `docs/methods/commit-as-you-build-agents.md`: the short block to paste into `AGENTS.md`
+- `scripts/untracked-tools-audit.sh`: lists source-like files that are neither tracked nor ignored in the main worktree and every linked worktree (including ones under `.scratch/`); `--ignored` also finds scripts hidden in ignored folders, `--unpushed` flags worktrees with commits on no remote. Exits 1 on findings, for hooks and cron. Read-only, bash 3.2-safe
+
 ### `touchid-secrets`
 Give scripts and coding agents passwords without leaving them in env vars or `.env` files: the secret lives in the macOS keychain and every read needs a live fingerprint, so an agent can't take it silently. The obvious way to do this (a biometric access control on the keychain item) needs a restricted entitlement that a plain `swiftc` binary can't have: `errSecMissingEntitlement` (-34018), or SIGKILL at launch if you add the entitlement with ad-hoc signing. This gates the read with `LAContext` instead, which needs no entitlements.
 - `scripts/tpkc/tpkc.swift`: `store` / `get` / `delete`; `get` requires Touch ID (device password fallback) and prints the secret to stdout; exit 2 on denial
