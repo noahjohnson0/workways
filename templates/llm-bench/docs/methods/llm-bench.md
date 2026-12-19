@@ -185,8 +185,11 @@ small optimizations, and again after an OS update or a new model file, measure w
 
 - **Storage.** If the engine reads weights from flash or SSD during a run, time that read on its own, then time a
   fresh copy of the same file in the same session, in turns. The same bytes can read noticeably slower from an old
-  file than from a new one. Check the sha256, swap in the faster one, and compare speeds only on one side of the swap.
-- **The other engine's storage too.** A comparison in which the competitor read a slow file is not a result.
+  file than from a new one. Check the sha256, then run
+  the engine on both files: a faster read test is not yet a faster answer, because the engine may read in another
+  pattern or hardly wait for storage at all. If you swap files, compare speeds only on one side of the swap.
+- **The other engine's storage too.** If the competitor's file reads slowly, measure its engine on a fresh
+  copy before you quote the comparison.
 - **Heat inside the work.** A limit that is checked between two calls never sees a peak in the middle of one. Sample
   every few milliseconds, over several long prompts in a row, and report the highest reading. A safety limit counts
   as working only after a run that tried to break it.
