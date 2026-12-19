@@ -204,6 +204,15 @@ Every public page ships a rich link-preview card (title, description, large imag
 - `scripts/unfurl-check.sh`: fetches each URL as facebookexternalhit, Twitterbot, Slackbot and the iMessage agent; checks status, challenge pages, time to first byte, the required tags in the raw HTML, and the og:image (absolute https, fetchable by each bot, image content type, size, 1200x630). PASS/WARN/FAIL per check, exits 1 on any failure. Needs curl and perl; bash 3.2-safe
 - `.claude/skills/link-previews/SKILL.md`: when to run the check and how to read a bad card
 
+
+### `imessage`
+
+Send and read iMessages from an agent on a Mac, with the user's OK for each message. ASCII art stays aligned in the bubble at iPhone and Mac sizes.
+- `scripts/imessage/send.sh`: send a text file's contents or a file (image, PDF) to a phone number or email via AppleScript
+- `scripts/imessage/read.sh`: last n messages with a handle from `chat.db`, read-only, decoding `attributedBody` (newer messages have no `text`)
+- `scripts/imessage/fit.swift`: re-space monospace art with mixed Unicode spaces measured in SF at 17 pt and 13 pt, warn past the iPhone width, write a preview PNG
+- `docs/methods/imessage.md`: how each works, and the gotchas (links sent this way get a bare bubble with no card, Automation and Full Disk Access prompts, group chats)
+- `.claude/skills/imessage/SKILL.md`: find a number, draft, confirm, send, read replies
 ### `android-kernel-features`
 When an Android device feature looks absent, the framework's verdict is not the kernel's. On a Lenovo tablet, `dumpsys power` reported `mDoubleTapWakeEnabled=false`, the vendor's `/proc/android_touch/` held only `self_test`, and a depth-limited `find` came back empty, all of which said double-tap-to-wake was impossible. It was not: `grep -i gesture /proc/kallsyms` showed the touch driver had full gesture-wake support compiled in and named the exact writable sysfs attribute, which an unrestricted `find /sys` then located eight levels deep. Writing `1` to it made the panel emit `KEY_WAKEUP`, which Android handles natively, so the framework config was never on the path.
 - `docs/methods/android-kernel-features.md`: reading `_store` / `dev_attr_` / `_fops` symbols as node names, verifying with `getevent` rather than by eye, and the gotchas (Magisk `su -c` roots only the first command of a `;` chain, some sysfs reads hard-crash the device, sysfs resets every boot, wireless adb returns on a new random port that `adb mdns services` finds)

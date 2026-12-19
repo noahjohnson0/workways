@@ -31,6 +31,7 @@ Clusters:
   research-method   Question, prior work, prereg, controls, CIs, replication, privacy scan
   link-previews     Rich link cards on every public page + an unfurl check
   claims-and-docs   Traceable numbers, full machine specs, fair comparisons, short docs
+  imessage          Send/read iMessages from a Mac + aligned ASCII art in bubbles
 
 Run "workways list" for the full, live set.
 
