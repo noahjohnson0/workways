@@ -177,3 +177,20 @@ Publish numbers only from a prompt set anyone can rebuild: public sources (book 
 release), a pinned tokenizer revision, exact lengths, a manifest with sha256 of every prompt file. Make the bench
 script refuse unpinned prompt files unless an override is set, and write the prompt set name and hash into every
 row. Old numbers measured on anything else get removed, not footnoted.
+
+## 14. Check the basics before tuning for a few percent
+
+It is easy to spend days on steps of 1 to 3% while something underneath costs ten times as much. Before a round of
+small optimizations, and again after an OS update or a new model file, measure what everything rests on:
+
+- **Storage.** If the engine reads weights from flash or SSD during a run, time that read on its own, then time a
+  fresh copy of the same file in the same session, in turns. The same bytes can read noticeably slower from an old
+  file than from a new one. Check the sha256, swap in the faster one, and compare speeds only on one side of the swap.
+- **The other engine's storage too.** A comparison in which the competitor read a slow file is not a result.
+- **Heat inside the work.** A limit that is checked between two calls never sees a peak in the middle of one. Sample
+  every few milliseconds, over several long prompts in a row, and report the highest reading. A safety limit counts
+  as working only after a run that tried to break it.
+- **Quality, started early.** A change that can alter answers needs a quality test, and that is usually the longest
+  job you have. Start it the day the change first runs, beside the speed work. Until the verdict is in, its speed is
+  a test and not a result.
+- **Your own last record.** Before you repeat a claim, open the newest record. Older numbers stay in memory longest.
