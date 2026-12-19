@@ -3,7 +3,7 @@ import { add, list } from '../src/cli.mjs';
 
 const [, , cmd, ...rest] = process.argv;
 
-const usage = `workways — scaffold reusable workflows into your repo
+const usage = `workways: skills, methods and tools for people who work with coding agents all day
 
 Usage:
   workways list                       List available clusters

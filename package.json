@@ -1,7 +1,7 @@
 {
   "name": "workways",
   "version": "0.1.1",
-  "description": "Agentic workflows, skills, and methods for AI coding agents. Battle-tested Claude Code patterns you scaffold into your own repo with npx.",
+  "description": "Skills, methods and tools for people who work with AI coding agents all day. Some are for the agent, some are for the person running it. Scaffolded into your repo with npx.",
   "keywords": [
     "claude-code",
     "claude",

@@ -7,9 +7,9 @@ short form of `docs/methods/worktree-hygiene.md`, which has the reasoning and th
 ### Worktrees and branches
 
 - Experiments (anything you are not going to push) use a detached worktree or an
-  `exp/<agent>/<name>` branch, under `.scratch/wt/` (gitignored):
-  `git worktree add --detach .scratch/wt/<agent>-<name> origin/main`
-  `git worktree add -b exp/<agent>/<name> .scratch/wt/<agent>-<name> origin/main`
+  `exp/<agent>/<name>` branch, in `<repo>-worktrees/` next to the repo:
+  `git worktree add --detach ../<repo>-worktrees/<agent>-<name> origin/main`
+  `git worktree add -b exp/<agent>/<name> ../<repo>-worktrees/<agent>-<name> origin/main`
 - Never push an `exp/*` branch. To keep an experiment, rename it to a normal branch
   (`git switch -c feat/<name>` or `git branch -m feat/<name>`) and push it.
 - Before you remove an experiment, add its question, result and ref to
