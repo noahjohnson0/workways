@@ -112,11 +112,11 @@ build output.
   - Facebook: Sharing Debugger (developers.facebook.com/tools/debug), "Scrape Again".
   - LinkedIn: Post Inspector (linkedin.com/post-inspector) re-fetches on inspect.
   - Slack and Discord cache for a while; a new query string gets a fresh fetch.
-- **Links sent through AppleScript arrive as plain text.** Measured on macOS, 2026-12-19: a link sent with
+- **Links sent through AppleScript get only a bare link bubble.** Measured on macOS, 2026-12-19: a link sent with
   `tell application "Messages" to send "https://..." to buddy ...` arrives with no rich-link payload. In
   `~/Library/Messages/chat.db` the message has no `com.apple.messages.URLBalloonProvider` balloon and a null
-  `payload_data`, while the same link typed or pasted into Messages gets the balloon and a payload. The recipient
-  sees a bare domain card even when the page's tags are correct. Test previews by pasting the link into Messages
+  `payload_data`, while the same link typed or pasted into Messages gets the balloon and a payload. The message shows
+  a bare link bubble (domain and a Safari compass icon, no title or image) even when the page's tags are correct (seen 2026-12-19, smalti.dev/download/). Test previews by pasting the link into Messages
   by hand. An agent that sends links for a person should tell them the card won't render, or leave the send to
   them.
 
@@ -161,7 +161,7 @@ Paste into the repo's `AGENTS.md`:
 - Any change that adds or changes a public page, its template or the site's hosting/WAF settings runs
   `scripts/unfurl-check.sh <url>` on the deployed page (preview or production) before the work is called done.
   Paste the result line in the PR. A FAIL blocks; a WARN gets fixed or explained.
-- Test the real card by pasting the link into Messages by hand. A link sent with AppleScript arrives as plain
-  text with no card, whatever the tags say.
+- Test the real card by pasting the link into Messages by hand. A link sent with AppleScript shows
+  a bare link bubble (domain and a Safari compass icon, no title or image), whatever the tags say.
 - See `docs/methods/link-previews.md` for the image rules, caches and bot-protection gotchas.
 ```
