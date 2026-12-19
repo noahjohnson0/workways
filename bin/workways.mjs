@@ -32,6 +32,7 @@ Clusters:
   link-previews     Rich link cards on every public page + an unfurl check
   claims-and-docs   Traceable numbers, full machine specs, fair comparisons, short docs
   imessage          Send/read iMessages from a Mac + aligned ASCII art in bubbles
+  focus-shift       Text inputs must not move on focus: causes + a rendered check
 
 Run "workways list" for the full, live set.
 

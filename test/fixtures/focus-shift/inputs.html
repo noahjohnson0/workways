@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Inputs for test/focus-shift-web.test.mjs. "good-*" must pass the check, "bad-*" must fail it. -->
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 20px; font: 16px system-ui, sans-serif; background: #111; color: #eee; }
+  .slot { padding: 10px 0; }
+  input, textarea, [contenteditable] { font: inherit; color: #eee; background: #222; box-sizing: border-box; width: 280px;
+    border: 1px solid #555; padding: 6px 8px; border-radius: 6px; }
+  textarea { height: 40px; resize: none; }
+  [contenteditable] { min-height: 36px; }
+  [contenteditable]:empty::before { content: attr(data-placeholder); color: #888; }
+  ::placeholder { color: #888; }
+
+  /* good: focus drawn with outline and border-color */
+  #good-input:focus, #good-textarea:focus, #good-editable:focus { outline: 2px solid #48f; outline-offset: 1px; border-color: #48f; }
+
+  /* bad: border grows on focus, pushes the text down and right */
+  #bad-border:focus { border: 3px solid #48f; outline: none; }
+  /* bad: padding swapped on focus, same box height, text moves up 2px */
+  #bad-pad:focus { padding: 4px 8px 8px; outline: none; }
+  /* bad: font-size changes on focus */
+  #bad-font:focus { font-size: 18px; outline: none; }
+</style>
+<div class="slot"><input id="good-input" placeholder="Message the agent"></div>
+<div class="slot"><textarea id="good-textarea" placeholder="Message the agent"></textarea></div>
+<div class="slot"><div id="good-editable" contenteditable="true" data-placeholder="Message the agent"></div></div>
+<div class="slot"><input id="bad-border" placeholder="Message the agent"></div>
+<div class="slot"><input id="bad-font" placeholder="Message the agent"></div>
+<div class="slot"><input id="bad-pad" placeholder="Message the agent"></div>

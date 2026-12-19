@@ -1,0 +1,14 @@
+/* Each rule marked BAD must be flagged; nothing else may be. */
+.field { border: 1px solid #555; padding: 6px 8px; font-size: 14px; }   /* ok: 14px on a class selector is not checked */
+input.search { font-size: 13px; }                                        /* BAD ios-zoom */
+.field:focus { border: 2px solid #48f; }                                 /* BAD focus-box: width 1px -> 2px */
+.field:focus-visible { padding: 5px 7px; }                               /* BAD focus-box */
+.composer:focus-within { min-height: 64px; }                             /* BAD focus-box */
+.field:focus { border-color: #48f; outline: 2px solid #48f; outline-offset: 2px; box-shadow: 0 0 0 3px #48f4; } /* ok */
+.row:focus-within .hint { height: auto; }                                /* ok: styles a descendant */
+.field:focus { border: 1px solid #48f; }                                 /* ok: same width as .field */
+.field:focus { border: #48f; }                                           /* ok: color only */
+.legacy:focus { padding: 0; } /* focus-shift-ok: reviewed */
+@media (min-width: 600px) {
+  textarea:focus { line-height: 1.6; }                                   /* BAD focus-box */
+}

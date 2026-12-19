@@ -32,6 +32,7 @@ export const CLUSTERS = {
   'memory-paths': 'Before calling a kernel memory-bound: list every path from RAM to the arithmetic (plain loads, DMA into on-chip memory, other buffer types), measure each with the real work running, double-buffer the copies.',
   'link-previews': 'Every public page ships a rich link-preview card: per-page Open Graph and Twitter tags in the static HTML, a 1200x630 og:image, and an unfurl check (bot user agents, tags, image fetch, size and dimensions) that must pass before a site is done. Bot-protection, cache and AppleScript-send gotchas.',
   'imessage': 'Send and read iMessages from a Mac agent: AppleScript send script, a chat.db reader that decodes attributedBody, an ASCII-art fitter that keeps art aligned in proportional-font bubbles at iPhone and Mac sizes, and the gotchas (bare link bubbles, permissions, group chats).',
+  'focus-shift': 'Text inputs must not move when focused: causes by platform (AppKit field editor rounding at fractional scales, SwiftUI placeholder overlays, CSS :focus box changes and iOS zoom, Android decoration boxes), a four-state ink-diff check for AppKit (Swift) and the web (Playwright), a :focus CSS/Tailwind lint, and a field editor alignment fix.',
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
 };
 
