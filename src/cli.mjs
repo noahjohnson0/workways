@@ -7,6 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES = resolve(__dirname, '..', 'templates');
 
 export const CLUSTERS = {
+  'calibrated-gates': 'QA gates agents can trust: calibrate every row on a human-approved exemplar, pair gate pass with reviewer verdict, scripted feel suites in real-world bands, live tuning knobs, stalled-agent alerts.',
   method: 'Shipping methodology — atomic-PR, ephemeral worktree, manual-QA gate, PR screenshot rule.',
   'pr-screenshots': 'screenshot.sh (capture) + record-webm.mjs (headless Playwright video) + gh-attach (upload + PR body rewrite) + convention doc.',
   serveoptions: 'Make a visual decision by seeing it: N variations behind a ?option=N dev-only picker pill, served locally, pick the winner, strip the rest.',
