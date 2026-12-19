@@ -39,3 +39,22 @@ and move the branch's added lines into the matching section of `AGENTS.md`.
 Methods docs from other clusters (`docs/methods/*.md`) get one line in `AGENTS.md`
 saying when to read them, for example
 "Before touching netcode, read docs/methods/godot-coop.md."
+
+## The owner answers once
+
+An agent's private memory is read by that agent, on that account, on that machine. A second account, another tool or
+a subagent never sees it, so the owner gets the same question again. Any answer that outlives the session goes into
+`AGENTS.md` the same hour. Keep one section for it, for example "What the owner has already answered":
+
+- What may be tested or changed without asking, on which device, and the few things that are off limits.
+- Which machine is for heavy work and which one is the owner's daily driver. Subagents need this most: they start
+  builds and containers without knowing whose machine it is.
+- What counts as good enough: identical output, or the same capability by a named test.
+- What has to be shown before it leaves the house: comments on other people's pull requests, posts, releases.
+
+Two habits that go with it:
+
+- Ask only for decisions and for things that need hands, all in one message. A test that needs the owner to tap,
+  unlock or watch is not finished yet.
+- Once in a while, read back the owner's own messages across all sessions and look for an instruction given twice.
+  Each one is a missing line in `AGENTS.md`.

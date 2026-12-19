@@ -43,7 +43,7 @@ Anything rendered for a person (HTML previews, reports, dashboards, charts) star
 One instructions file for every coding agent. `AGENTS.md` holds the rules, layout, commands and gotchas; `CLAUDE.md` is a two-line stub that imports it with `@AGENTS.md`, so Claude Code and the agents that read `AGENTS.md` see the same text.
 - `AGENTS.md` — section skeleton (rules, layout, commands, gotchas)
 - `CLAUDE.md` — the stub
-- `docs/methods/agents-md.md` — why, how to migrate a repo that has both, and how to fix branches that conflict on the move
+- `docs/methods/agents-md.md` — why, how to migrate a repo that has both, and how to fix branches that conflict on the move, and a section for answers the owner has given once, so no other agent or account asks again
 
 ### `pr-screenshots`
 End-to-end pipeline for embedding screenshots/videos in **private-repo** PR descriptions:
@@ -130,7 +130,7 @@ When the agent can't run a command itself (a permission classifier denied it, it
 
 ### `llm-bench`
 Benchmarking local models across runtimes (llama.cpp, MLX) and against older runs goes wrong in quiet ways: a context size copied from an older model's run cuts a long-context model off mid-session, a server that sends no timings leaves rows with no speed, and a new runtime can run the same weights with thinking switched off.
-- `docs/methods/llm-bench.md`: context from the model under test, speed measured on the client on every row, what to check in a new runtime's first rows (mlx-vlm: readiness, the `model` field, `--enable-thinking`), colima's home-only mounts, replacing a running driver script with `mv`, swap checked before and per row, running competitors with their own recommended settings, checking "lossless" speculative claims against the engine's own greedy, holding a shared GPU lock only for GPU work, pinned public prompt sets, and the basics (storage speed, heat inside the work, an early quality test) before small optimizations
+- `docs/methods/llm-bench.md`: context from the model under test, speed measured on the client on every row, what to check in a new runtime's first rows (mlx-vlm: readiness, the `model` field, `--enable-thinking`), colima's home-only mounts, replacing a running driver script with `mv`, swap checked before and per row, running competitors with their own recommended settings, checking "lossless" speculative claims against the engine's own greedy, holding a shared GPU lock only for GPU work, pinned public prompt sets, and the basics (storage speed, heat inside the work, an early quality test) before small optimizations, a plan for every compute unit
 - `scripts/llm_preflight.py`: two real chats against the server before a run; fails if speed, thinking, prefix caching or context are not what you asked for
 - `scripts/machine_state.py`: samples load, memory, swap, GPU %, disk, thermal and top processes during a run and summarises the foreign load a result has to be read with
 - `scripts/llm-ready.sh`: waits for a real one-token chat to succeed, then prints whether the server reports timings and whether the model reasoned
