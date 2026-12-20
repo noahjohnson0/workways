@@ -32,6 +32,8 @@ Clusters:
   research-method   Question, prior work, prereg, controls, CIs, replication, privacy scan
   link-previews     Rich link cards on every public page + an unfurl check
   landing-throughput  Find and fix what keeps parallel agents from landing + a time report from transcripts
+  agent-session-moves Move a running agent session to another account, with nothing lost or doubled
+  false-green       Checks that pass without checking, and tests that fail without a fault
   claims-and-docs   Traceable numbers, full machine specs, fair comparisons, short docs
   imessage          Send/read iMessages from a Mac + aligned ASCII art in bubbles
   focus-shift       Text inputs must not move on focus: causes + a rendered check
