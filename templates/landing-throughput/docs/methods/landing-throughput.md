@@ -64,3 +64,11 @@ Faster must not mean less checked. Don't drop a test, raise a limit or skip a pl
 - **Landed isn't live.** Keep a list of what is landed but not deployed, and what blocks each deploy.
 - **Pausing other work is a favor with an end.** Write down who paused what, and give the machine back.
 - **More helpers add load.** Before starting one, ask which machine it'll test on.
+- **A land can answer with an error and still go through.** After a gateway error, look for your title in the log before you try again. Then compare the landed files with the ones you tested, since another change can slip in between.
+- **Merged cleanly is not the same as right.** Read what main changed in the code next to yours. New locks, limits and records there may apply to your change too.
+- **Renames go last, as a script.** Keep a rename as a replay script that reports every phrase it no longer finds. Land the quiet files first and replay on a fresh checkout when the busy ones are in.
+- **Build numbers made from the build time lie about order.** Running an old release job again ships old code as the newest version. Order releases by when the change landed.
+- **Don't touch a checkout while its build is queued.** If the sources haven't been copied yet, the run tests half-finished code.
+- **Shared scratch folders mix things up.** One helper's commit got another's message. Give each helper a folder of its own from the start.
+- **A switch may not do what its name says in the installed version.** We let CI and GPU jobs run side by side in the settings, and jobs still waited, because only newer code honored the setting. Watch one real job after you flip it.
+- **A machine given to everyone as the spare becomes the next bottleneck.** When you take two machines out of the pool, look at the load on the third.

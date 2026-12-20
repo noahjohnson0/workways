@@ -209,6 +209,16 @@ A lead agent runs many helpers on one repository, and little lands. The limit is
 - `scripts/agent-time.py`: reads Claude Code transcripts and prints hours per kind of work (builds, queues, CI, polling), plus the last step of every active agent. Python standard library only, kinds can be replaced with `--rules`
 - `.claude/skills/unblock-landing/SKILL.md`: runs the loop when someone asks what the bottleneck is
 
+### `agent-session-moves`
+A coding agent runs out of its account's usage in the middle of a task, and another account has room. Moving it looks like one command, but helpers and background jobs die with the process, the new account stops at a trust prompt, and a leftover process writes to the same transcript.
+- `docs/methods/agent-session-moves.md`: what to record before the move, the order of steps, what to check afterwards, gotchas
+- `docs/methods/agent-session-moves-agents.md`: the short block to paste into `AGENTS.md`
+
+### `false-green`
+Checks that said "fine" while nothing was looked at: a glob error reported as clean, a backup whose checksums matched without the data in it, a restore test that passed on an empty server. Also the opposite, tests that go red without a fault.
+- `docs/methods/false-green.md`: the cases with what to do instead, how to write a check that can't lie, flaky test causes
+- `docs/methods/false-green-agents.md`: the short block to paste into `AGENTS.md`
+
 ### `link-previews`
 Every public page ships a rich link-preview card (title, description, large image in iMessage, Slack, X, Facebook, LinkedIn), and a site isn't done until an unfurl check passes. Failures behind it: a new article that showed as a bare domain card, and links sent by an agent through AppleScript, which show in Messages as a bare link bubble with no title or image whatever the page's tags say.
 - `docs/methods/link-previews.md`: the per-page tag set, image rules (1200x630, JPEG/PNG, under 1 MB, public, no redirects), per-page images rendered at build time with a site-wide fallback, gotchas (Cloudflare bot protection, tags set by JavaScript, relative image URLs, oversized images, slow first byte, per-UA pages, caches and how to re-scrape, the AppleScript send), and a block for `AGENTS.md`
