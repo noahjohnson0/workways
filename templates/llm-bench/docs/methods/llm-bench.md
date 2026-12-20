@@ -207,3 +207,8 @@ happened to use.
 The device is the scarce part. Write competing paths at the same time, and have the next test ready before the
 current one ends. Work waits for hardware, never for an agent. Code for a path that loses costs little next to hours
 in which the device had nothing to run.
+
+When a machine is taken away or has to be shared, go through every waiting job again and ask which other machine could
+do it, even at half the speed. The choice of machine was made when both were free, and nobody revisits it unprompted.
+A slow run on a device that would stand idle overnight beats a fast one that waits. Pairs stay on one machine: compare
+two arms only where both ran, and write down before the first look how results from two machines are pooled.
