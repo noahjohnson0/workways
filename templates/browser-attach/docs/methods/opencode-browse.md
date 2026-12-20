@@ -41,7 +41,7 @@ browse navigate https://example.com          # JSON with "tab": 834900562
 browse snapshot --tab 834900562              # outline with refs: link "Learn more" [ref=e1]
 browse click e1 --tab 834900562
 browse eval --tab 834900562 --expression 'document.title'
-browse tabs close --tab 834900562            # close what you opened
+browse tabs close --tab 834900562            # close only tabs the user won't look at or buy from (result-tabs)
 ```
 
 - **Scrape with `eval` returning JSON, not `snapshot`.** A snapshot is for deciding

@@ -37,6 +37,7 @@ export const CLUSTERS = {
   'touchid-secrets': 'Passwords and keys for scripts and agents in the macOS keychain, released only after a live Touch ID check. Entitlement-free Swift helper + store script + agent skill.',
   'landing-throughput': 'Keep many parallel agents landing instead of waiting: measure where agent time goes from transcripts, fix the one bottleneck first, reorder the rest, landing rules for helpers, and limits that hurry does not change.',
   'agent-session-moves': 'Move a running coding-agent session to another account without losing helpers, background jobs or drafts, and without two processes on one transcript.',
+  'result-tabs': 'Agents driving a real browser close a tab only if the user is not obviously going to look at it or buy from it; keep listings, products, carts, results and docs open with their URL. Overrides a generic close-your-tabs rule.',
   'false-green': 'Checks that pass without checking anything: real cases, how to write a check that cannot lie, and tests that go red without a fault.',
 };
 

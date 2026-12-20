@@ -36,7 +36,7 @@ browse navigate https://example.com             # prints JSON with "tab": <id>
 browse snapshot --tab <id>                      # refs like [ref=e12] for click/fill
 browse eval --tab <id> --expression '...'       # scrape: return JSON, max 100k chars
 browse handoff --tab <id> --message "Sign in, then click Continue."
-browse tabs close --tab <id>                    # close the tabs you opened
+browse tabs close --tab <id>                    # close only tabs the user won't look at or buy from (result-tabs)
 ```
 
 Setup, `execute` scripts, named tabs for parallel scanners, and gotchas:
