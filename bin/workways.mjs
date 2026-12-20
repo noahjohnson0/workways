@@ -33,6 +33,7 @@ Clusters:
   link-previews     Rich link cards on every public page + an unfurl check
   landing-throughput  Find and fix what keeps parallel agents from landing + a time report from transcripts
   agent-session-moves Move a running agent session to another account, with nothing lost or doubled
+  result-tabs       Close a tab only if the user won't obviously look at or buy from it
   false-green       Checks that pass without checking, and tests that fail without a fault
   claims-and-docs   Traceable numbers, full machine specs, fair comparisons, short docs
   imessage          Send/read iMessages from a Mac + aligned ASCII art in bubbles
