@@ -18,4 +18,7 @@ short form of `docs/methods/worktree-hygiene.md`, which has the reasoning and th
 - `scripts/wt-gc.sh` removes idle, clean experiment worktrees and `exp/*` branches,
   archiving unpushed commits as `exp-archive/*` tags first. Dry run by default; `--apply` to act.
   It never touches a normal branch. `git worktree lock` keeps an experiment you still need.
+- Work in a throwaway checkout from a subshell, `(cd <checkout> && ...)`, and delete it in a
+  command of its own. An agent cannot delete the folder its session is in, and everything
+  chained to that `rm` is refused with it.
 ```

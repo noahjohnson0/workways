@@ -145,7 +145,7 @@ Benchmarking local models across runtimes (llama.cpp, MLX) and against older run
 
 ### `worktree-hygiene`
 Coding agents make a worktree and branch per idea and never remove them (one repo reached 998 worktrees and 954 local-only branches), and nothing marks which are experiments, so cleanup can't tell a dead end from the only copy of real work. The convention marks them at creation: a detached worktree or an `exp/<agent>/<name>` branch, under a gitignored `.scratch/`, with the result written to a committed `docs/experiments.md` before removal. Real work is a normal branch that gets pushed.
-- `docs/methods/worktree-hygiene.md`: the convention, the gc's checks, migrating a repo that predates it, and gotchas (`git status` resets the idle clock unless `GIT_OPTIONAL_LOCKS=0`, a rebase in progress is detached too, ignored files go with the worktree)
+- `docs/methods/worktree-hygiene.md`: the convention, the gc's checks, migrating a repo that predates it, and gotchas (`git status` resets the idle clock unless `GIT_OPTIONAL_LOCKS=0`, a rebase in progress is detached too, ignored files go with the worktree, an agent cannot delete the checkout its session is in)
 - `scripts/wt-gc.sh`: dry run by default; removes detached or `exp/*` worktrees that are idle for `--hours`, clean, unlocked and have no process cwd inside, after tagging (`exp-archive/*`) or bundling any commit no surviving ref reaches; then archives and deletes idle `exp/*` branches. Bash 3.2-safe
 - `docs/methods/worktree-hygiene-agents.md`: the short block to paste into `AGENTS.md`
 - `docs/experiments.md`: the results file, with the entry format
