@@ -86,3 +86,13 @@ The script only sees the mark, so legacy worktrees on unmarked branches are all 
 - **Ignored files are deleted with the worktree.** `git worktree remove` refuses on tracked changes and untracked files but not on ignored ones (build output, `node_modules`). Anything worth keeping belongs in `docs/experiments.md` or a commit, not in an ignored file.
 - **Archive tags are local.** They protect against the gc, not against losing the machine. `git push origin 'refs/tags/exp-archive/*'` if they matter, and delete old ones once their results are recorded: `git tag -l 'exp-archive/*' | xargs git tag -d`.
 - **Path symlinks.** On macOS `/tmp` and `/var` are symlinks into `/private`; process cwds are reported as physical paths, so the script compares against `pwd -P`.
+- **An agent cannot delete the checkout its session is in.** Claude Code refuses `rm -rf` on the session's working directory, its additional directories and their parents. A permission rule cannot allow it, only a person can. Two details make this cost more than one failed delete. The shell's `cd` carries over between commands, so one `cd <checkout>` early on makes that checkout the working directory. And the whole command is refused, so a commit or push chained in front of the `rm` does not run either. Stepping out in the same command (`cd .. && rm -rf <checkout>`) was refused too. What works:
+
+  ```bash
+  (cd <checkout> && <edit, test, commit, push>)   # subshell: the session stays where it was
+  ```
+  ```bash
+  rm -rf <checkout>                               # a separate command, nothing chained to it
+  ```
+
+  If the session is already inside, move out in one command and delete in the next. If the delete is still refused, leave it to the user and say which folder and why. Do not hide it in a script.
